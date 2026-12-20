@@ -1,0 +1,189 @@
+/* Style gallery preview ONLY (branch design/gallery-10). Ten layout
+   directions for the same portfolio content, for comparison. Not live. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#101216;color:#fff;font-family:"Space Grotesk",system-ui,sans-serif}
+.gallery-index{position:sticky;top:0;z-index:60;background:#101216;display:flex;gap:8px;align-items:center;overflow-x:auto;padding:10px 14px;border-bottom:1px solid #262a33}
+.gallery-index strong{color:#fff;font-size:14px;white-space:nowrap;margin-right:6px}
+.gallery-index a{color:#cfd4de;text-decoration:none;border:1px solid #333945;padding:6px 12px;border-radius:999px;white-space:nowrap;font-weight:700;font-size:13px}
+.gallery-index a:hover{background:#fff;color:#101216}
+.gallery-intro{max-width:900px;margin:0 auto;padding:44px 24px 8px;text-align:center}
+.gallery-intro h1{font-size:clamp(28px,4vw,42px);margin:0 0 10px;letter-spacing:-.02em}
+.gallery-intro p{color:#9aa3b2;margin:0 auto;max-width:62ch;line-height:1.6}
+
+/* Shared mock structure, themed by per-style variables */
+.mock{--mbg:#fff;--mtext:#111;--mmuted:#666;--maccent:#111;--mline:#ddd;--mcard:#fff;--mhead:Georgia,serif;--mrad:16px;position:relative;overflow:hidden;background:var(--mbg);color:var(--mtext);display:flex;flex-direction:column;min-height:94vh;padding-bottom:34px;font-family:"Space Grotesk",system-ui,sans-serif}
+.mock-tag{display:flex;gap:14px;align-items:center;margin:16px 16px 0;background:rgb(10 10 12/.82);color:#fff;border-radius:999px;padding:8px 18px 8px 10px;width:max-content;max-width:calc(100% - 32px)}
+.mock-tag span{background:var(--maccent);color:#fff;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px}
+.mock-tag strong{font-size:15px}
+.mock-tag small{color:#b9bfca;font-size:13px;display:block}
+.m-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;padding:24px 36px 0}
+.m-logo{font-family:var(--mhead);font-size:27px;font-weight:700;color:var(--mtext);text-decoration:none}
+.m-nav{display:flex;gap:24px;flex-wrap:wrap}
+.m-nav a{color:var(--mmuted);text-decoration:none;font-weight:600;font-size:15px}
+.m-nav a:hover{color:var(--maccent)}
+.m-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:52px;align-items:center;padding:38px 36px 8px;flex:1}
+.m-eyebrow{font-weight:700;margin:0 0 16px;color:var(--maccent)}
+.m-hero h3{font-family:var(--mhead);font-size:clamp(42px,6.5vw,80px);line-height:.98;margin:0;color:var(--mtext);letter-spacing:-.02em}
+.m-role{font-size:clamp(19px,2.4vw,27px);font-weight:650;color:var(--maccent);margin:14px 0 0}
+.m-tag{color:var(--mmuted);max-width:46ch;margin:16px 0 0;font-size:17.5px;line-height:1.6}
+.m-btns{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
+.m-btn{padding:12px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;color:var(--mtext)}
+.m-btn.solid{background:var(--maccent);color:#fff}
+.m-btn.line{border-color:var(--mline);color:var(--mtext)}
+.m-hero-img{border-radius:var(--mrad);overflow:hidden}
+.m-hero-img img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.m-work{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:26px 36px 0}
+.m-work article{background:var(--mcard);border:1px solid var(--mline);border-radius:var(--mrad);padding:14px}
+.m-work img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:calc(var(--mrad) - 4px);display:block}
+.m-work h4{margin:12px 0 4px;font-family:var(--mhead);color:var(--mtext);font-size:20px}
+.m-work p{margin:0;color:var(--mmuted);font-size:14px}
+.m-footrow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px 36px 0;color:var(--mmuted);font-size:15px}
+.m-footrow a{color:var(--mtext);font-weight:700;text-decoration:none}
+
+/* 01 Editorial Newspaper */
+.s01{--mbg:#F6F1E7;--mtext:#16130E;--mmuted:#6E6759;--maccent:#B3402A;--mline:#D8CFBB;--mcard:#FFFEFA;--mhead:Georgia,serif;--mrad:0px}
+.s01 .m-head{border-bottom:4px double var(--mtext);padding-bottom:16px}
+.s01 .m-logo{font-size:32px}
+.s01 .m-eyebrow{border-top:1px solid var(--mtext);border-bottom:1px solid var(--mtext);padding:9px 0;color:var(--mmuted)}
+.s01 .m-hero h3{font-size:clamp(52px,8vw,104px)}
+.s01 .m-role{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--mtext)}
+.s01 .m-btn{border-radius:0;border:none;border-bottom:3px solid var(--maccent);background:none;color:var(--maccent);font-family:Georgia,serif;font-size:20px;padding:4px 2px}
+.s01 .m-btn.line{color:var(--mmuted);border-bottom-color:var(--mline)}
+.s01 .m-hero-img{background:#FFFEFA;border:1px solid var(--mline);padding:12px;transform:rotate(-2deg)}
+.s01 .m-work article{border:none;border-top:1px solid var(--mline);border-radius:0;background:transparent;padding:18px 0 0}
+.s01 .m-work img{border-radius:0}
+
+/* 02 Dark Premium Tech */
+.s02{--mbg:#0B0E13;--mtext:#E8ECF1;--mmuted:#9AA5B5;--maccent:#6C86E8;--mline:#232B38;--mcard:#12161E;--mhead:"Space Grotesk",sans-serif;--mrad:16px}
+.s02 .m-head{border-bottom:1px solid var(--mline);padding-bottom:18px}
+.s02 .m-hero{background-image:linear-gradient(color-mix(in srgb,var(--mtext) 6%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--mtext) 6%,transparent) 1px,transparent 1px);background-size:56px 56px}
+.s02 .m-btn.solid{background:color-mix(in srgb,var(--maccent) 76%,black);color:#fff}
+.s02 .m-btn.line{background:transparent}
+.s02 .m-hero-img{border:1px solid var(--mline)}
+
+/* 03 Minimal Light */
+.s03{--mbg:#FAFAFA;--mtext:#111318;--mmuted:#5C6470;--maccent:#111318;--mline:#E4E7EC;--mcard:#FFFFFF;--mhead:"Space Grotesk",sans-serif;--mrad:12px}
+.s03 .m-hero h3{font-size:clamp(40px,5.5vw,64px)}
+.s03 .m-role{color:var(--mmuted);font-weight:600}
+.s03 .m-btn.solid{color:#fff}
+.s03 .m-hero-img{aspect-ratio:4/3;border:1px solid var(--mline)}
+.s03 .m-work article{box-shadow:0 1px 2px rgb(16 24 40/.06)}
+
+/* 04 Bold Colourful Agency */
+.s04{--mbg:#2323D8;--mtext:#FFFFFF;--mmuted:#C9C9FF;--maccent:#FFD400;--mline:#4A4AE8;--mcard:#1B1BB4;--mhead:"Space Grotesk",sans-serif;--mrad:999px}
+.s04 .m-hero{grid-template-columns:1.3fr .7fr}
+.s04 .m-hero h3{text-transform:uppercase;font-size:clamp(48px,8vw,104px);letter-spacing:-.03em}
+.s04 .m-role{color:var(--maccent);text-transform:uppercase;font-size:clamp(17px,2vw,23px);letter-spacing:.02em}
+.s04 .m-eyebrow{background:var(--maccent);color:#111318;display:inline-block;padding:7px 16px;border-radius:999px;transform:rotate(-2deg)}
+.s04 .m-btn.solid{background:var(--maccent);color:#111318;border-radius:999px}
+.s04 .m-btn.line{border-color:#fff;color:#fff}
+.s04 .m-hero-img{border-radius:28px;border:3px solid #fff;transform:rotate(2deg)}
+.s04 .m-work article{border:none;border-radius:24px}
+.s04 .m-work img{border-radius:16px}
+
+/* 05 Neo-Brutalist */
+.s05{--mbg:#FFDE59;--mtext:#111111;--mmuted:#4A4214;--maccent:#111111;--mline:#111111;--mcard:#FFFFFF;--mhead:"Space Grotesk",sans-serif;--mrad:0px;font-family:"IBM Plex Mono",monospace}
+.s05 .m-logo{font-family:"IBM Plex Mono",monospace;background:#fff;border:3px solid #111;padding:4px 12px;box-shadow:5px 5px 0 #111}
+.s05 .m-nav a{color:#111;font-weight:700}
+.s05 .m-hero h3{text-transform:uppercase;font-size:clamp(44px,7vw,88px)}
+.s05 .m-role{background:#111;color:#FFDE59;display:inline-block;padding:6px 14px;margin-top:18px}
+.s05 .m-eyebrow{color:#111}
+.s05 .m-btn{border-radius:0;border:3px solid #111;box-shadow:5px 5px 0 #111;color:#111;background:#fff}
+.s05 .m-btn.solid{background:#FF5C38;color:#fff}
+.s05 .m-btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 #111}
+.s05 .m-hero-img{border:3px solid #111;box-shadow:10px 10px 0 #111}
+.s05 .m-work article{border:3px solid #111;border-radius:0;box-shadow:6px 6px 0 #111}
+.s05 .m-work img{border-radius:0;border:2px solid #111}
+
+/* 06 Swiss Grid */
+.s06{--mbg:#FFFFFF;--mtext:#111111;--mmuted:#5A5A5A;--maccent:#E30613;--mline:#111111;--mcard:#FFFFFF;--mhead:"Space Grotesk",sans-serif;--mrad:0px}
+.s06 .m-head{border-bottom:3px solid #111;padding-bottom:16px}
+.s06 .m-logo{text-transform:uppercase;letter-spacing:-.02em;font-size:24px}
+.s06 .m-nav a{text-transform:uppercase;font-size:13px;letter-spacing:.06em;color:#111}
+.s06 .m-eyebrow{color:var(--maccent);text-transform:uppercase;font-size:13px;letter-spacing:.14em}
+.s06 .m-hero h3{text-transform:uppercase;font-weight:700;letter-spacing:-.03em;font-size:clamp(46px,7.5vw,96px)}
+.s06 .m-role{color:#111;font-weight:600}
+.s06 .m-btn{border-radius:0;border:2px solid #111;color:#111;background:#fff}
+.s06 .m-btn.solid{background:var(--maccent);border-color:var(--maccent);color:#fff}
+.s06 .m-hero-img img{filter:grayscale(1)}
+.s06 .m-work{gap:0;padding-left:36px;padding-right:36px}
+.s06 .m-work article{border:none;border-top:2px solid #111;border-radius:0;background:#fff;padding:18px 0;display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center}
+.s06 .m-work img{aspect-ratio:1}
+.s06 .m-work h4{margin:0;font-size:22px;text-transform:uppercase}
+
+/* 07 Y2K Sticker */
+.s07{--mbg:#E8E6FF;--mtext:#17132B;--mmuted:#5C567E;--maccent:#FF5C8A;--mline:#17132B;--mcard:#FFFFFF;--mhead:"Space Grotesk",sans-serif;--mrad:26px}
+.s07 .m-logo{background:#fff;border:2px solid #17132B;border-radius:999px;padding:6px 18px;box-shadow:3px 3px 0 #17132B}
+.s07 .m-eyebrow{background:#FFD93D;color:#17132B;display:inline-block;padding:7px 18px;border:2px solid #17132B;border-radius:999px;transform:rotate(-2deg);box-shadow:3px 3px 0 #17132B}
+.s07 .m-hero h3{font-weight:700;letter-spacing:-.03em}
+.s07 .m-role{color:var(--maccent)}
+.s07 .m-btn{border:2px solid #17132B;box-shadow:4px 4px 0 #17132B;color:#17132B;background:#fff}
+.s07 .m-btn.solid{background:#FF8FAB;color:#17132B}
+.s07 .m-btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #17132B}
+.s07 .m-hero-img{border:2px solid #17132B;border-radius:28px;box-shadow:8px 8px 0 #17132B;background:#C0C6CE;padding:8px}
+.s07 .m-work article{border:2px solid #17132B;box-shadow:5px 5px 0 #17132B}
+
+/* 08 Luxury Forest Serif */
+.s08{--mbg:#14342B;--mtext:#F3EDE0;--mmuted:#B9C4B4;--maccent:#C9A86A;--mline:#3E5C50;--mcard:#1B4336;--mhead:Georgia,serif;--mrad:14px}
+.s08 .m-head{border-bottom:1px solid var(--maccent);padding-bottom:18px;justify-content:center;flex-direction:column;align-items:center;text-align:center}
+.s08 .m-logo{font-size:34px;font-style:italic}
+.s08 .m-hero{grid-template-columns:1fr;text-align:center;justify-items:center}
+.s08 .m-eyebrow{color:var(--maccent);letter-spacing:.18em;text-transform:uppercase;font-size:13px}
+.s08 .m-hero h3{font-size:clamp(48px,8vw,100px);font-weight:600}
+.s08 .m-role{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--mtext)}
+.s08 .m-tag{margin-left:auto;margin-right:auto}
+.s08 .m-btns{justify-content:center}
+.s08 .m-btn{border-radius:999px;border:1px solid var(--maccent)}
+.s08 .m-btn.solid{background:transparent;color:var(--maccent)}
+.s08 .m-btn.line{color:var(--mtext)}
+.s08 .m-hero-img{border-radius:999px 999px 14px 14px;border:1px solid var(--maccent);padding:8px;background:transparent}
+.s08 .m-hero-img img{border-radius:999px 999px 8px 8px;aspect-ratio:4/5}
+.s08 .m-work article{background:var(--mcard)}
+
+/* 09 Memphis Playful */
+.s09{--mbg:#FFF8EC;--mtext:#1A1A2E;--mmuted:#5A5A6E;--maccent:#FF5C8A;--mline:#1A1A2E;--mcard:#FFFFFF;--mhead:"Space Grotesk",sans-serif;--mrad:22px}
+.s09 .m-hero{background-image:radial-gradient(#FFD23F 3px,transparent 3px),radial-gradient(#3EC1C9 2.5px,transparent 2.5px);background-size:64px 64px,44px 44px;background-position:0 0,18px 22px}
+.s09 .m-eyebrow{background:#3EC1C9;color:#1A1A2E;display:inline-block;padding:7px 18px;border-radius:999px;border:2px solid #1A1A2E}
+.s09 .m-hero h3{letter-spacing:-.03em}
+.s09 .m-role{color:var(--maccent)}
+.s09 .m-btn{border:2px solid #1A1A2E;color:#1A1A2E;background:#fff;border-radius:999px;box-shadow:4px 4px 0 #1A1A2E}
+.s09 .m-btn.solid{background:#FFD23F;color:#1A1A2E}
+.s09 .m-btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #1A1A2E}
+.s09 .m-hero-img{border:2px solid #1A1A2E;border-radius:46% 54% 52% 48%/8% 8% 92% 92%;box-shadow:8px 8px 0 #FF5C8A;background:#fff;padding:8px}
+.s09 .m-hero-img img{border-radius:42% 58% 48% 52%/10% 10% 90% 90%}
+.s09 .m-work article{border:2px solid #1A1A2E;box-shadow:5px 5px 0 #1A1A2E}
+.s09 .m-work article:nth-child(2){background:#E8FBFF}
+.s09 .m-work article:nth-child(3){background:#FFEAF3}
+
+/* 10 Terminal Mono */
+.s10{--mbg:#0A0A0A;--mtext:#FFB000;--mmuted:#B07D10;--maccent:#FFB000;--mline:#4A3500;--mcard:#121212;--mhead:"IBM Plex Mono",monospace;--mrad:4px;font-family:"IBM Plex Mono",monospace}
+.s10 .m-logo{font-family:"IBM Plex Mono",monospace;font-size:19px}
+.s10 .m-nav a{font-family:"IBM Plex Mono",monospace;color:var(--mmuted)}
+.s10 .m-nav a:hover{color:var(--mtext)}
+.s10 .m-eyebrow{color:var(--mmuted)}
+.s10 .m-eyebrow::before{content:"> "}
+.s10 .m-hero h3{font-family:"IBM Plex Mono",monospace;font-size:clamp(36px,5.5vw,62px);letter-spacing:-.02em}
+.s10 .m-hero h3::after{content:"_";animation:blink 1s steps(1) infinite;color:var(--maccent)}
+@keyframes blink{50%{opacity:0}}
+.s10 .m-role{color:var(--mtext);font-weight:600}
+.s10 .m-tag{color:var(--mmuted)}
+.s10 .m-btn{border:1px solid var(--maccent);color:var(--maccent);background:transparent;border-radius:4px;font-family:"IBM Plex Mono",monospace}
+.s10 .m-btn.solid{background:var(--maccent);color:#0A0A0A}
+.s10 .m-btn:hover{background:var(--maccent);color:#0A0A0A}
+.s10 .m-hero-img{border:1px solid var(--mline);border-radius:4px}
+.s10 .m-work article{border:1px solid var(--mline);border-radius:4px}
+.s10 .m-work img{border-radius:2px;filter:sepia(.6) saturate(1.4)}
+.s10 .m-footrow{border-top:1px dashed var(--mline);margin:22px 36px 0;padding-left:0;padding-right:0}
+
+@media (max-width:860px){
+  .m-head{padding:20px 20px 0}
+  .m-hero{grid-template-columns:1fr;padding:32px 20px 8px;gap:34px}
+  .m-work{grid-template-columns:1fr;padding:22px 20px 0}
+  .m-footrow{padding:22px 20px 0}
+  .s10 .m-footrow{margin-left:20px;margin-right:20px}
+  .mock{min-height:0}
+}
+@media (prefers-reduced-motion: reduce){
+  .marquee-track,.s10 .m-hero h3::after{animation:none}
+}

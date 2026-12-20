@@ -88,13 +88,16 @@ browser only. Only you, logged in on github.com, can change the live site:
    `assets/my-photo.jpg`) into the admin image fields and re-export.
 5. Wait 1-2 minutes and hard-refresh (Ctrl+F5) the live site.
 
-## Admin lock (view-only for visitors)
+## Admin lock and visitor drafts
 
-The admin panel opens **locked** for everyone: customers can view the
-published settings, but every field is disabled and the Export tab is
-hidden. Only the owner unlocks editing with a password (unlock lasts for
-that browser session only). Even unlocked, edits stay local until the
-owner exports and uploads `content.json` on GitHub while logged in, so
+The admin panel opens in **visitor draft mode**: anyone may edit fields,
+and changes auto-save only as a local draft in that person's own browser
+(preview it with Preview draft / `?draft=1`). The plain public page always
+shows the published design, in every browser, so a visitor's draft can
+never change the live site or anyone else's view. Export controls are
+disabled and the Export tab is hidden until the **owner password** unlocks
+them for that browser session only. Even unlocked, nothing goes live until
+the owner exports and uploads `content.json` on GitHub while logged in, so
 publishing security ultimately rests on the owner’s GitHub account, not
 on this lock. On a public static page any lock is a deterrent screen, not
 encryption.

@@ -63,15 +63,17 @@
   });
 
   /* ---------- owner lock / unlock ----------
-     The panel opens locked (view-only) for everyone. The owner password
-     is verified as a salted SHA-256 hash and unlocks editing for this
-     browser session only (sessionStorage flag). This is a deterrent
-     gate for a static public page, not encryption: anyone determined
-     can enable fields in their own browser, but that only ever changes
-     their local draft. Publishing still requires the owner to export
-     and upload content.json while logged in on GitHub, and this panel
-     stores no GitHub credentials. To change the password, replace
-     ADMIN_PASS_HASH with sha256(ADMIN_SALT + ":" + newPassword). */
+     Default mode is visitor draft mode: anyone may edit fields, but
+     changes auto-save only as a local draft in their own browser and
+     the plain public page always shows the published design. The owner
+     password (verified as a salted SHA-256 hash, session-only flag)
+     unlocks Export for publish preparation. Publishing itself still
+     requires the owner to upload content.json while logged in on
+     GitHub, and this panel stores no GitHub credentials, so no visitor
+     action can change the live site or anyone else's view. This gate
+     is a deterrent for a static public page, not encryption. To change
+     the password, replace ADMIN_PASS_HASH with
+     sha256(ADMIN_SALT + ":" + newPassword). */
   var ADMIN_SALT = "clothcalc-portfolio-admin-v1";
   var ADMIN_PASS_HASH = "b7de51406e878572ee9b256bab97e4ba5ecf71a699b21192951a626bd6b837a6";
   var UNLOCK_KEY = "pf_admin_unlocked";
@@ -83,17 +85,25 @@
     });
   }
 
+  /* Locked (default visitor) mode: editing fields stay enabled so a
+     visitor can try changes as a local draft in their own browser, but
+     every Export control is disabled/hidden and exportJson() itself
+     refuses to run. Only the owner password unlocks Export, and even
+     then publishing means the owner uploads the file on GitHub while
+     logged in. The plain public page always shows the published design
+     in every browser, so visitor drafts can never change the live site
+     or anyone else's view. */
   function setLocked(locked) {
     document.body.classList.toggle("locked", locked);
-    document.querySelectorAll("main input, main select, main textarea, main button").forEach(function (el) {
-      if (el.closest && el.closest("#lockBar")) return;
-      el.disabled = locked;
+    ["btnExport", "btnExportTop", "btnExportToolbar"].forEach(function (id) {
+      var el = $(id);
+      if (el) el.disabled = locked;
     });
     var exportTab = document.querySelector('[data-tab="publish"]');
     if (exportTab) exportTab.style.display = locked ? "none" : "";
     $("btnLock").style.display = locked ? "none" : "";
     $("unlockForm").style.display = locked ? "" : "none";
-    $("lockStateText").textContent = locked ? "View-only mode" : "Unlocked (this session)";
+    $("lockStateText").textContent = locked ? "Visitor draft mode" : "Owner unlocked (this session)";
     if (locked) {
       var ov = document.querySelector('[data-tab="overview"]');
       if (ov) ov.click();
@@ -391,6 +401,10 @@
     window.open("index.html?draft=1", "_blank");
   }
   function exportJson() {
+    if (sessionStorage.getItem(UNLOCK_KEY) !== "1") {
+      setStatus("Export is owner-only. Unlock with the owner password first - visitor edits can only preview locally in this browser and cannot be published.", "warn");
+      return;
+    }
     var blob = new Blob([JSON.stringify(content, null, 2)], { type: "application/json" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);

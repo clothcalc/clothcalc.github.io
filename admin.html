@@ -28,14 +28,14 @@
     <button class="tab" data-tab="blocks">Custom blocks</button>
     <button class="tab" data-tab="contact">Contact &amp; socials</button>
     <button class="tab" data-tab="publish">Export &amp; upload</button>
-    <div class="side-note">This panel is view-only until the owner unlocks it with a password. Unlocked edits stay in this browser as a draft - export and upload the file yourself on GitHub to put them live.</div>
+    <div class="side-note">Edits auto-save as a local draft in this browser only. The owner password unlocks Export - then upload the file yourself on GitHub to put changes live for everyone.</div>
   </aside>
 
   <main>
     <div class="status" id="statusBox" role="status"></div>
     <div id="lockBar">
-      <span class="lock-badge" id="lockStateText">View-only mode</span>
-      <span class="lock-text">Customers can view this panel but cannot change any field. The owner can unlock to edit and export.</span>
+      <span class="lock-badge" id="lockStateText">Visitor draft mode</span>
+      <span class="lock-text">Anyone can try changes here, but they only preview as a local draft in this browser. The published site cannot be changed from here. The owner password unlocks Export.</span>
       <form id="unlockForm">
         <input type="password" id="adminPassword" placeholder="Owner password" autocomplete="current-password" aria-label="Owner password">
         <button class="btn dark small" type="submit" id="btnUnlock">Unlock to edit</button>
@@ -48,7 +48,7 @@
     <section class="panel active" id="panel-overview">
       <h2>Overview</h2>
       <p class="lede">This panel edits the whole site locally in your browser. To put changes live, export <code>content.json</code> and upload it to your GitHub repository yourself while logged in - GitHub Pages re-publishes automatically after each commit.</p>
-      <div class="status show info">Anyone can open this panel and view the published settings, but all fields are locked by default. Only the owner password unlocks editing in this browser, and even then changes stay local until the owner exports the file and uploads it on github.com while logged in. This panel never connects to GitHub and holds no GitHub credentials, so no visitor can change your live site or your repository through it.</div>
+      <div class="status show info">Anyone can open this panel and try changes, but they auto-save only as a local draft in that person's own browser, and the plain public page always shows the published design. Only the owner password unlocks Export in this browser, and even then nothing goes live until the owner uploads the file on github.com while logged in. This panel never connects to GitHub and holds no GitHub credentials, so no visitor can change your live site, your repository, or anyone else's view through it.</div>
       <div class="card">
         <h3>Site information</h3>
         <div class="field"><label>Browser title / site title</label><input type="text" data-bind="site.title"></div>

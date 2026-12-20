@@ -74,7 +74,7 @@ body:not(.locked) .lock-badge{background:var(--ok)}
 #unlockForm{display:flex;gap:10px;align-items:center}
 #unlockForm input{font:inherit;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#FBFAF6;min-width:180px}
 .lock-msg{color:var(--err);font-weight:650;font-size:14px}
-body.locked .panel input,body.locked .panel select,body.locked .panel textarea{opacity:.6}
+button:disabled{opacity:.55;cursor:not-allowed}
 @media (max-width:860px){
   .layout{grid-template-columns:1fr}
   .sidebar{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:12px}

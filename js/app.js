@@ -216,12 +216,15 @@
       html += '<section id="contact"><div class="wrap">' + sectionHead(ct.heading, ct.text) +
         '<div class="contact-grid"><div class="reveal"><div class="contact-details">' + details + "</div>" +
         (socials ? '<div class="social-row">' + socials + "</div>" : "") + "</div>" +
-        '<form class="contact-form reveal" style="--d:.08s" id="contactForm">' +
-        '<label>Your name<input required name="from" type="text" placeholder="Your name" autocomplete="name"></label>' +
-        '<label>Email<input required name="reply" type="email" placeholder="you@example.com" autocomplete="email"></label>' +
+        '<form class="contact-form reveal" style="--d:.08s" id="contactForm" action="https://formspree.io/f/xyejnkrg" method="POST">' +
+        '<input type="hidden" name="_subject" value="New message from your portfolio website">' +
+        '<input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+        '<label>Your name<input required name="name" type="text" placeholder="Your name" autocomplete="name"></label>' +
+        '<label>Email<input required name="email" type="email" placeholder="you@example.com" autocomplete="email"></label>' +
         '<label>Message<textarea required name="message" rows="5" placeholder="Tell me about your project"></textarea></label>' +
         '<button class="btn btn-primary" type="submit">Send message</button>' +
-        '<p class="form-note">Opens your email app addressed to ' + esc(ct.email || "me") + ". No account or server is needed. For an on-page form later, connect a free service like Formspree (see README).</p>" +
+        '<p class="form-note">Your message goes straight to my inbox. I will get back to you by email.</p>' +
+        '<p class="form-status" id="contactStatus" role="status" aria-live="polite"></p>' +
         "</form></div></div></section>";
     }
 
@@ -232,12 +235,52 @@
 
     var form = document.getElementById("contactForm");
     if (form) {
+      var statusEl = document.getElementById("contactStatus");
+      var submitBtn = form.querySelector('button[type="submit"]');
+      var btnLabel = submitBtn ? submitBtn.textContent : "Send message";
+      function setStatus(text, cls) {
+        if (!statusEl) return;
+        statusEl.textContent = text;
+        statusEl.className = "form-status" + (cls ? " " + cls : "");
+      }
+      function setBusy(busy) {
+        if (!submitBtn) return;
+        submitBtn.disabled = busy;
+        submitBtn.textContent = busy ? "Sending..." : btnLabel;
+      }
       form.addEventListener("submit", function (ev) {
         ev.preventDefault();
-        var d = new FormData(form);
-        var subject = encodeURIComponent("Website enquiry from " + d.get("from"));
-        var body = encodeURIComponent(String(d.get("message")) + "\n\n- " + d.get("from") + " (" + d.get("reply") + ")");
-        window.location.href = "mailto:" + (c.contact.email || "") + "?subject=" + subject + "&body=" + body;
+        if (form.getAttribute("data-sending") === "1") return;
+        form.setAttribute("data-sending", "1");
+        setBusy(true);
+        setStatus("Sending...", "");
+        fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" }
+        }).then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            if (res.ok) {
+              form.reset();
+              setStatus("Thanks — your message has been sent. I will get back to you soon.", "ok");
+              return;
+            }
+            var detail = data && data.errors && data.errors.length
+              ? data.errors.map(function (e) { return e.message; }).filter(Boolean).join(" ")
+              : "";
+            var err = new Error(detail || "Something went wrong sending your message. Please try again in a moment.");
+            err.fromService = !!detail;
+            throw err;
+          });
+        }).catch(function (err) {
+          var text = err && err.fromService
+            ? err.message
+            : "Could not send your message right now. Please try again in a moment.";
+          setStatus(text, "err");
+        }).then(function () {
+          form.removeAttribute("data-sending");
+          setBusy(false);
+        });
       });
     }
     initReveals();

@@ -156,6 +156,11 @@ form.contact-form input,form.contact-form textarea{font:inherit;font-size:16px;p
 form.contact-form input::placeholder,form.contact-form textarea::placeholder{color:var(--muted);opacity:1}
 form.contact-form input:focus,form.contact-form textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
 .form-note{color:var(--muted);font-size:13.5px;margin:0}
+.form-status{font-size:14.5px;font-weight:600;margin:0}
+.form-status:empty{display:none}
+.form-status.ok{color:#5FD68A}
+.form-status.err{color:#FF6B5E}
+form.contact-form button[type="submit"]:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:inset 0 2px 6px rgb(0 0 0/.45)}
 
 footer.site{border-top:1px solid var(--line);margin-top:104px;padding:32px 0 44px;color:var(--muted);font-size:14px;font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace}
 .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}

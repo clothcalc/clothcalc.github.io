@@ -145,10 +145,12 @@ tab, so you can hide a section without deleting its content.
 
 ## Notes
 
-- **Contact form:** the on-page form composes an email in the visitor's
-  mail app addressed to you (static sites have no mail server). For a
-  form that submits without opening a mail app, connect a free service
-  such as Formspree later - it needs no hosting change.
+- **Contact form:** the on-page form submits directly to Formspree
+  (endpoint `https://formspree.io/f/xyejnkrg`), which emails each message
+  to the Formspree account owner. Messages are delivered even though
+  GitHub Pages is static; no server is needed. Submissions made through
+  the form go to the Formspree account, not to the email shown in the
+  Contact details (update that email in the admin panel to your real one).
 - **Custom domain (optional, paid domain):** buy a domain, then in
   repo Settings → Pages → Custom domain, and point your domain's DNS
   to GitHub Pages per GitHub's instructions. Cloudflare DNS is a good

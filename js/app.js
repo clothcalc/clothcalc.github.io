@@ -267,7 +267,27 @@
       return;
     }
     fetch("content.json", { cache: "no-cache" })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        /* Discard a stale local draft once a newer version is published,
+           and remind this browser's owner that an unpublished draft
+           exists. Customers have no draft, so they never see this. */
+        try {
+          var lm = r.headers && r.headers.get("last-modified");
+          var at = parseInt(localStorage.getItem("portfolio_draft_at_v1") || "0", 10) || 0;
+          if (draft && lm && at > 0 && at + 120000 < Date.parse(lm)) {
+            localStorage.removeItem("portfolio_draft_v1");
+            localStorage.removeItem("portfolio_draft_at_v1");
+            draft = null;
+          }
+        } catch (e) {}
+        if (draft) {
+          var b = document.getElementById("draftBanner");
+          b.innerHTML = "You have unpublished draft changes in this browser. The published design is shown below. <a href=\"?draft=1\">Preview draft</a>";
+          b.hidden = false;
+        }
+        return r.json();
+      })
       .then(function (c) { applyTheme(c.theme); render(c); })
       .catch(function () {
         var c = window.DEFAULT_CONTENT || {};

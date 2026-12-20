@@ -16,6 +16,7 @@
   };
 
   var DRAFT_KEY = "portfolio_draft_v1";
+  var DRAFT_AT_KEY = "portfolio_draft_at_v1";
 
   var content = null;
   var source = "sample";
@@ -47,6 +48,7 @@
      any more because this panel never writes to GitHub. */
   function markDirty(note) {
     $("saveState").textContent = note || "Unsaved changes - Save draft (browser), then Export and upload on GitHub to go live.";
+    scheduleAutoSave();
   }
 
   /* ---------- tabs ---------- */
@@ -359,9 +361,25 @@
   $("btnAddButtonBlock").addEventListener("click", function () { content.blocks.push(newBlock("button")); renderBlocks(); markDirty(); });
 
   /* ---------- draft / preview / export / import ---------- */
+  var autoSaveTimer = null;
+  var autoSaveEnabled = false;
+  function writeDraft() {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(content));
+    localStorage.setItem(DRAFT_AT_KEY, String(Date.now()));
+  }
+  function scheduleAutoSave() {
+    if (!autoSaveEnabled) return;
+    clearTimeout(autoSaveTimer);
+    autoSaveTimer = setTimeout(function () {
+      try {
+        writeDraft();
+        $("saveState").textContent = "Draft auto-saved in this browser at " + new Date().toLocaleTimeString() + ". Not live yet - export and upload it on GitHub to go live.";
+      } catch (e) { /* storage unavailable: manual Save draft still works */ }
+    }, 400);
+  }
   function saveDraft(silent) {
     try {
-      localStorage.setItem(DRAFT_KEY, JSON.stringify(content));
+      writeDraft();
       $("saveState").textContent = "Draft saved in this browser at " + new Date().toLocaleTimeString() + ". Not live yet - export and upload it on GitHub to go live.";
       if (!silent) setStatus("Draft saved in this browser. Use <b>Preview draft</b> to check it, then <b>Export content.json</b> and upload it on github.com to make it live.", "ok");
     } catch (err) {
@@ -401,6 +419,8 @@
     if (!confirm("Reset all content to the sample defaults? Your edits will be lost (export first if unsure).")) return;
     content = clone(window.DEFAULT_CONTENT); source = "sample defaults";
     localStorage.removeItem(DRAFT_KEY);
+    localStorage.removeItem(DRAFT_AT_KEY);
+    autoSaveEnabled = false;
     refreshAll();
     setStatus("Reset to sample content. Replace the sample name, projects and links with your own.", "warn");
   });
@@ -418,6 +438,17 @@
     var el = $(id);
     if (el) el.addEventListener("click", exportJson);
   });
+
+  /* View site opens the draft preview when an unpublished local draft
+     exists in this browser, and the published site otherwise. */
+  var viewSiteBtn = $("btnViewSite");
+  if (viewSiteBtn) {
+    viewSiteBtn.addEventListener("click", function () {
+      var hasDraft = false;
+      try { hasDraft = !!localStorage.getItem(DRAFT_KEY); } catch (e) { hasDraft = false; }
+      viewSiteBtn.href = hasDraft ? "index.html?draft=1" : "index.html";
+    });
+  }
 
   /* ---------- overview side info ---------- */
   function updateOverviewSideInfo() {
@@ -440,6 +471,7 @@
     updateOverviewSideInfo();
     applyLockState();
     markDirty("Loaded from " + source + ". Unsaved changes stay as a browser draft until you export and upload them.");
+    autoSaveEnabled = true;
   }
 
   function init() {
@@ -453,6 +485,28 @@
       content = draft; source = "saved draft in this browser";
       refreshAll();
       setStatus("You have a saved draft in this browser. It is <b>not live</b> until you export and upload it on GitHub. Use “Reset to sample content” in the Export tab to discard it.", "warn");
+      /* If a newer published content.json is already live (the owner
+         uploaded an export after this draft was saved), discard the
+         stale draft instead of silently overriding the live design. */
+      var draftAt = 0;
+      try { draftAt = parseInt(localStorage.getItem(DRAFT_AT_KEY) || "0", 10) || 0; } catch (e) { draftAt = 0; }
+      fetch("content.json", { cache: "no-cache" }).then(function (r) {
+        var lm = r.headers && r.headers.get("last-modified");
+        if (lm && draftAt > 0 && draftAt + 120000 < Date.parse(lm)) {
+          try {
+            localStorage.removeItem(DRAFT_KEY);
+            localStorage.removeItem(DRAFT_AT_KEY);
+          } catch (e) {}
+          return r.json();
+        }
+        return null;
+      }).then(function (c) {
+        if (c && c.site && c.hero) {
+          content = c; source = "content.json (published)";
+          refreshAll();
+          setStatus("A newer published version is live, so your older local draft was discarded. Edit again to start a fresh draft.", "info");
+        }
+      }).catch(function () { /* offline or local files: keep the draft */ });
       return;
     }
 

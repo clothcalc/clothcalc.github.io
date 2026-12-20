@@ -88,6 +88,10 @@ browser only. Only you, logged in on github.com, can change the live site:
    `assets/my-photo.jpg`) into the admin image fields and re-export.
 5. Wait 1-2 minutes and hard-refresh (Ctrl+F5) the live site.
 
+Draft previews are one-time views in that browser with no banner message:
+reloading a preview, or visiting the plain site, resets to the published
+design and clears the local draft.
+
 ## Admin lock and visitor drafts
 
 The admin panel opens in **visitor draft mode**: anyone may edit fields,

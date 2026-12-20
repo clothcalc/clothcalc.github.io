@@ -1,9 +1,9 @@
 /* Default content used when content.json cannot be fetched (for example when opening the files locally). content.json in the repo root is the published source of truth. This file is regenerated from it. */
 window.DEFAULT_CONTENT = {
   "site": {
-    "title": "Your Name - Portfolio",
-    "description": "Portfolio of Your Name, web developer and designer.",
-    "navName": "Your Name"
+    "title": "Shaharia - Portfolio",
+    "description": "Portfolio of Shaharia, web developer and designer.",
+    "navName": "Shaharia"
   },
   "theme": {
     "preset": "cyberdeck",
@@ -14,7 +14,7 @@ window.DEFAULT_CONTENT = {
   "hero": {
     "visible": true,
     "eyebrow": "Available for new projects",
-    "name": "Your Name",
+    "name": "Shaharia",
     "role": "Web Developer and Designer",
     "tagline": "I build fast, clear websites that help people find what they need and take action.",
     "primaryCtaText": "View my work",
@@ -27,7 +27,7 @@ window.DEFAULT_CONTENT = {
     "visible": true,
     "heading": "About me",
     "paragraphs": [
-      "Hello, I am Your Name. Replace this text in the admin panel with a few sentences about who you are, what you do, and who you do it for.",
+      "Hello, I am Shaharia. Replace this text in the admin panel with a few sentences about who you are, what you do, and who you do it for.",
       "Add a second paragraph about how you work, what tools you use, and what a client or employer can expect when working with you."
     ],
     "imageUrl": "https://picsum.photos/id/60/1000/820",

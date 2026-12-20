@@ -6,10 +6,10 @@ window.DEFAULT_CONTENT = {
     "navName": "Your Name"
   },
   "theme": {
-    "preset": "studio",
-    "accent": "#6C86E8",
-    "font": "sans",
-    "radius": 16
+    "preset": "editorial",
+    "accent": "#B3402A",
+    "font": "serif",
+    "radius": 0
   },
   "hero": {
     "visible": true,

@@ -7,9 +7,9 @@
   "use strict";
 
   var PRESETS = {
-    studio:   { label: "Playful (default)", bg: "#ECEEF1", surface: "#FFFFFF", surface2: "#DCE1E8", text: "#15171C", muted: "#525B68", accent: "#2B50E0", accent2: "#15171C", line: "#C6CEDA" },
+    studio:   { label: "Dark tech (default)", bg: "#0B0E13", surface: "#12161E", surface2: "#1A2130", text: "#E8ECF1", muted: "#9AA5B5", accent: "#6C86E8", accent2: "#1A2130", line: "#232B38" },
     midnight: { label: "Midnight (dark)", bg: "#101418", surface: "#171D24", surface2: "#1E2731", text: "#ECEFF2", muted: "#9AA6B2", accent: "#D98E4A", accent2: "#7FB3A3", line: "#28313C" },
-    forest:   { label: "Forest", bg: "#F2F5EF", surface: "#FFFFFF", surface2: "#E3EBDD", text: "#16211A", muted: "#5D6C60", accent: "#1D5C4D", accent2: "#2B50E0", line: "#D8E0D2" },
+    forest:   { label: "Forest", bg: "#F2F5EF", surface: "#FFFFFF", surface2: "#E3EBDD", text: "#16211A", muted: "#5D6C60", accent: "#1D5C4D", accent2: "#6C86E8", line: "#D8E0D2" },
     ocean:    { label: "Ocean", bg: "#F4F7F9", surface: "#FFFFFF", surface2: "#DFE9EF", text: "#13202A", muted: "#5A6B77", accent: "#1F618D", accent2: "#C26A2D", line: "#D6E1E8" },
     mono:     { label: "Minimal mono", bg: "#FFFFFF", surface: "#F6F6F6", surface2: "#EDEDED", text: "#111111", muted: "#666666", accent: "#111111", accent2: "#5A5A5A", line: "#E2E2E2" },
     rosewood: { label: "Rosewood", bg: "#FBF4F1", surface: "#FFFFFF", surface2: "#F5E4DC", text: "#2A1712", muted: "#7A5E55", accent: "#9C3B2E", accent2: "#5F6F52", line: "#EBD8D0" }
@@ -162,7 +162,7 @@
       if (el.type === "checkbox") el.checked = !!v;
       else if (v !== undefined && v !== null) el.value = v;
     });
-    $("accentPicker").value = content.theme.accent || "#2B50E0";
+    $("accentPicker").value = content.theme.accent || "#6C86E8";
     $("radiusVal").textContent = content.theme.radius;
     document.getElementById("aboutParagraphs").value = (content.about.paragraphs || []).join("\n\n");
     document.getElementById("skillsArea").value = (content.skills.items || []).join("\n");

@@ -6,9 +6,9 @@
   },
   "theme": {
     "preset": "studio",
-    "accent": "#2B50E0",
+    "accent": "#6C86E8",
     "font": "sans",
-    "radius": 20
+    "radius": 16
   },
   "hero": {
     "visible": true,

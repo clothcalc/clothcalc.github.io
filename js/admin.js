@@ -503,6 +503,7 @@
       }).then(function (c) {
         if (c && c.site && c.hero) {
           content = c; source = "content.json (published)";
+          autoSaveEnabled = false;
           refreshAll();
           setStatus("A newer published version is live, so your older local draft was discarded. Edit again to start a fresh draft.", "info");
         }

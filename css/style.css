@@ -180,6 +180,13 @@ footer.site{border-top:1px dashed var(--line);margin-top:104px;padding:32px 0 44
 .sk-bar.mid{width:44%}
 @keyframes skPulse{0%,100%{opacity:.55}50%{opacity:1}}
 
+@media (max-width:1100px){
+  .menu-btn{display:block}
+  .nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:flex-start;padding:18px 24px 24px;border-bottom:1px solid var(--line);gap:16px;z-index:40}
+  .nav-links.open{display:flex}
+  header.site{position:sticky}
+}
+
 @media (max-width:860px){
   .wrap{padding:0 20px}
   section{padding-top:68px}

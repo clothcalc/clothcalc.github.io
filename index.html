@@ -3,15 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Your Name — Portfolio</title>
-<meta name="description" content="Portfolio of Your Name — web developer and designer.">
+<title>Your Name - Portfolio</title>
+<meta name="description" content="Portfolio of Your Name, web developer and designer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://picsum.photos">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="draft-banner" id="draftBanner" hidden>You are previewing your admin draft — this is not published yet. <a href="admin.html">Back to admin</a></div>
+<div class="draft-banner" id="draftBanner" hidden>You are previewing your admin draft. This is not published yet. <a href="admin.html">Back to admin</a></div>
 <header class="site">
   <div class="wrap nav">
     <a class="logo" href="#home" id="logo">Portfolio</a>
@@ -20,14 +21,17 @@
   </div>
 </header>
 <main id="app">
-  <div class="wrap" style="padding:90px 24px">
-    <p style="color:var(--muted)">Loading…</p>
-  </div>
+  <div class="wrap"><div class="sk" aria-label="Loading">
+    <div class="sk-bar mid"></div>
+    <div class="sk-bar big"></div>
+    <div class="sk-bar" style="width:52%"></div>
+    <div class="sk-bar" style="width:38%"></div>
+  </div></div>
 </main>
 <footer class="site">
   <div class="wrap footer-row" id="footerInner"></div>
 </footer>
-<noscript><p style="padding:40px;text-align:center">Please enable JavaScript, or edit content.json directly — this site renders from that file.</p></noscript>
+<noscript><p style="padding:40px;text-align:center">Please enable JavaScript, or edit content.json directly. This site renders from that file.</p></noscript>
 <script src="js/default-content.js"></script>
 <script src="js/app.js"></script>
 </body>

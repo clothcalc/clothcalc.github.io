@@ -28,7 +28,7 @@
     <button class="tab" data-tab="blocks">Custom blocks</button>
     <button class="tab" data-tab="contact">Contact &amp; socials</button>
     <button class="tab" data-tab="publish">Publish to GitHub</button>
-    <div class="side-note">Every section is editable here. “Save draft” keeps changes in this browser only — use <b>Publish</b> to put them live on GitHub Pages.</div>
+    <div class="side-note">Every section is editable here. “Save draft” keeps changes in this browser only - use <b>Publish</b> to put them live on GitHub Pages.</div>
   </aside>
 
   <main>
@@ -48,9 +48,9 @@
       <div class="card">
         <h3>Current state</h3>
         <dl class="kv">
-          <dt>Editing from</dt><dd id="kvSource">—</dd>
+          <dt>Editing from</dt><dd id="kvSource">-</dd>
           <dt>Published URL</dt><dd id="kvUrl">Set this up in the Publish tab</dd>
-          <dt>Sections visible</dt><dd id="kvSections">—</dd>
+          <dt>Sections visible</dt><dd id="kvSections">-</dd>
         </dl>
         <div class="btn-row">
           <button class="btn primary" id="btnSaveDraftTop" type="button">Save draft</button>
@@ -61,10 +61,10 @@
       <div class="card">
         <h3>How publishing works</h3>
         <ol class="steps">
-          <li><b>Edit</b> anything in this panel — text, photos, projects, colours, section order visibility.</li>
+          <li><b>Edit</b> anything in this panel - text, photos, projects, colours, section order visibility.</li>
           <li><b>Save draft</b> to preview safely in this browser (nothing goes public).</li>
           <li><b>Publish to GitHub</b> commits the updated <code>content.json</code> to your repository using your personal token (Publish tab).</li>
-          <li>GitHub Pages rebuilds in about 1–2 minutes. Refresh your site to see the change.</li>
+          <li>GitHub Pages rebuilds in about 1-2 minutes. Refresh your site to see the change.</li>
           <li>No token handy? Use <b>Export content.json</b>, then upload that one file to your repo on github.com (replacing the old one).</li>
         </ol>
       </div>
@@ -80,19 +80,19 @@
         <div class="field">
           <label>Accent colour <span class="hint">(buttons, links, highlights)</span></label>
           <div class="color-row">
-            <input type="color" id="accentPicker" value="#B5501E">
-            <input type="text" id="accentText" data-bind="theme.accent" style="max-width:170px" placeholder="#B5501E">
+            <input type="color" id="accentPicker" value="#2B50E0">
+            <input type="text" id="accentText" data-bind="theme.accent" style="max-width:170px" placeholder="#2B50E0">
           </div>
         </div>
         <div class="grid2">
           <div class="field"><label>Headings style</label>
             <select data-bind="theme.font">
-              <option value="sans">Modern sans (Inter)</option>
-              <option value="serif">Elegant serif headings</option>
+              <option value="sans">Playful grotesk (Space Grotesk)</option>
+              <option value="serif">Classic serif headings</option>
               <option value="mono">Monospace headings</option>
             </select>
           </div>
-          <div class="field"><label>Corner roundness — <span id="radiusVal">14</span>px</label>
+          <div class="field"><label>Corner roundness - <span id="radiusVal">14</span>px</label>
             <input type="range" id="radiusRange" min="0" max="32" step="1" data-bind="theme.radius" style="width:100%">
           </div>
         </div>
@@ -128,8 +128,8 @@
           <div class="field"><label>Second button text</label><input type="text" data-bind="hero.secondaryCtaText"></div>
           <div class="field"><label>Second button link</label><input type="text" data-bind="hero.secondaryCtaLink"></div>
         </div>
-        <div class="field"><label>Your photo URL <span class="hint">(leave empty to show your initials)</span></label><input type="url" data-bind="hero.avatarUrl" placeholder="https://…"></div>
-        <div class="field"><label>…or upload a photo to GitHub</label><input type="file" accept="image/*" data-upload="hero.avatarUrl"></div>
+        <div class="field"><label>Hero image URL <span class="hint">(leave empty to show your initials)</span></label><input type="url" data-bind="hero.avatarUrl" placeholder="https://…"></div>
+        <div class="field"><label>…or upload an image to GitHub</label><input type="file" accept="image/*" data-upload="hero.avatarUrl"></div>
       </div>
     </section>
 
@@ -146,6 +146,7 @@
       </div>
       <div class="card">
         <h3>Numbers</h3>
+        <p style="color:var(--muted);margin:0 0 16px">Optional. Add your real numbers only, for example years of experience or projects completed. Leave empty to hide this row.</p>
         <div id="statsList"></div>
         <button class="btn small" id="btnAddStat" type="button">+ Add number</button>
       </div>
@@ -159,7 +160,7 @@
         <label class="check"><input type="checkbox" data-bind="skills.visible"> Show this section</label>
         <div class="field"><label>Heading</label><input type="text" data-bind="skills.heading"></div>
         <div class="field"><label>Intro line</label><input type="text" data-bind="skills.intro"></div>
-        <div class="field"><label>Skills — one per line</label><textarea id="skillsArea" rows="10"></textarea></div>
+        <div class="field"><label>Skills - one per line</label><textarea id="skillsArea" rows="10"></textarea></div>
       </div>
     </section>
 
@@ -192,7 +193,7 @@
     <!-- EXPERIENCE -->
     <section class="panel" id="panel-experience">
       <h2>Experience</h2>
-      <p class="lede">Jobs, freelance work, education — whatever tells your story best.</p>
+      <p class="lede">Jobs, freelance work, education - whatever tells your story best.</p>
       <div class="card">
         <label class="check"><input type="checkbox" data-bind="experience.visible"> Show this section</label>
         <div class="field"><label>Heading</label><input type="text" data-bind="experience.heading"></div>
@@ -216,7 +217,7 @@
     <!-- CONTACT -->
     <section class="panel" id="panel-contact">
       <h2>Contact &amp; socials</h2>
-      <p class="lede">How people reach you. The on-page form opens the visitor’s email app addressed to you (static sites have no mail server) — see the Publish tab notes for a hosted form option.</p>
+      <p class="lede">How people reach you. The on-page form opens the visitor’s email app addressed to you (static sites have no mail server) - see the Publish tab notes for a hosted form option.</p>
       <div class="card">
         <label class="check"><input type="checkbox" data-bind="contact.visible"> Show this section</label>
         <div class="field"><label>Heading</label><input type="text" data-bind="contact.heading"></div>
@@ -237,7 +238,7 @@
     <!-- PUBLISH -->
     <section class="panel" id="panel-publish">
       <h2>Publish to GitHub</h2>
-      <p class="lede">One-time setup: paste your repository details and a fine-grained token. Publishing then commits <code>content.json</code> (and any uploaded photos) straight to your repo — GitHub Pages does the rest.</p>
+      <p class="lede">One-time setup: paste your repository details and a fine-grained token. Publishing then commits <code>content.json</code> (and any uploaded photos) straight to your repo - GitHub Pages does the rest.</p>
       <div class="status" id="publishStatus" role="status"></div>
       <div class="card">
         <h3>Your GitHub repository</h3>
@@ -284,14 +285,14 @@
         <ol class="steps">
           <li>Push these files to your repo (see README.md in the repo).</li>
           <li>Repo <b>Settings → Pages → Build and deployment → Deploy from a branch → main / (root) → Save</b>.</li>
-          <li>Wait 1–2 minutes. Your site is live at <code>https://your-username.github.io/</code> (if the repo is named <code>your-username.github.io</code>) or <code>https://your-username.github.io/repository-name/</code>.</li>
+          <li>Wait 1-2 minutes. Your site is live at <code>https://your-username.github.io/</code> (if the repo is named <code>your-username.github.io</code>) or <code>https://your-username.github.io/repository-name/</code>.</li>
           <li>Cloudflare is optional: only add it later for a custom domain’s DNS, or a hosted contact form (e.g. Formspree free tier). GitHub Pages alone is enough to launch free.</li>
         </ol>
       </div>
     </section>
 
     <div class="toolbar">
-      <span class="save-state" id="saveState">Not saved yet this session — drafts live in this browser until you Publish.</span>
+      <span class="save-state" id="saveState">Not saved yet this session - drafts live in this browser until you Publish.</span>
       <button class="btn" id="btnPreview3" type="button">Preview draft</button>
       <button class="btn dark" id="btnSaveDraft3" type="button">Save draft</button>
       <button class="btn primary" id="btnPublish2" type="button">Publish to GitHub</button>

@@ -1,11 +1,13 @@
 /* Public site renderer: loads content.json, applies the theme from the
    admin panel, and renders every section. Falls back to DEFAULT_CONTENT
-   when content.json cannot be fetched (e.g. opening files locally). */
+   when content.json cannot be fetched (e.g. opening files locally).
+   Motion: hero letter stagger, one marquee, IntersectionObserver reveals,
+   CSS scroll-driven sticky-stack scaling. No scroll listeners anywhere. */
 (function () {
   "use strict";
 
   var PRESETS = {
-    studio:   { bg: "#FAF7F2", surface: "#FFFFFF", surface2: "#F1EBE0", text: "#1A1712", muted: "#6B6459", accent: "#B5501E", accent2: "#315C4D", line: "#E5DCCB" },
+    studio:   { bg: "#ECEEF1", surface: "#FFFFFF", surface2: "#DCE1E8", text: "#15171C", muted: "#525B68", accent: "#2B50E0", accent2: "#15171C", line: "#C6CEDA" },
     midnight: { bg: "#101418", surface: "#171D24", surface2: "#1E2731", text: "#ECEFF2", muted: "#9AA6B2", accent: "#D98E4A", accent2: "#7FB3A3", line: "#28313C" },
     forest:   { bg: "#F2F5EF", surface: "#FFFFFF", surface2: "#E3EBDD", text: "#16211A", muted: "#5D6C60", accent: "#1D5C4D", accent2: "#B5501E", line: "#D8E0D2" },
     ocean:    { bg: "#F4F7F9", surface: "#FFFFFF", surface2: "#DFE9EF", text: "#13202A", muted: "#5A6B77", accent: "#1F618D", accent2: "#C26A2D", line: "#D6E1E8" },
@@ -14,9 +16,9 @@
   };
 
   var FONTS = {
-    sans:  { body: '"Inter",system-ui,-apple-system,"Segoe UI",sans-serif', head: '"Inter",system-ui,-apple-system,"Segoe UI",sans-serif' },
-    serif: { body: '"Inter",system-ui,-apple-system,"Segoe UI",sans-serif', head: '"Fraunces",Georgia,"Times New Roman",serif' },
-    mono:  { body: '"Inter",system-ui,-apple-system,"Segoe UI",sans-serif', head: '"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace' }
+    sans:  { body: '"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif', head: '"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif' },
+    serif: { body: '"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif', head: 'Georgia,"Times New Roman",serif' },
+    mono:  { body: '"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif', head: '"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace' }
   };
 
   function esc(v) {
@@ -29,6 +31,15 @@
     return ((parts[0] || "?")[0] + ((parts[1] || "")[0] || "")).toUpperCase();
   }
   function isPlaceholderLink(url) { return !url || url === "#"; }
+  function kineticName(name) {
+    var out = "", i = 0;
+    String(name || "").split("").forEach(function (ch) {
+      if (ch === " ") { out += " "; return; }
+      out += '<span class="h-letter" style="--ld:' + (i * 0.05).toFixed(2) + 's">' + esc(ch) + "</span>";
+      i++;
+    });
+    return out;
+  }
 
   function applyTheme(theme) {
     var t = theme || {};
@@ -56,8 +67,21 @@
   }
 
   function sectionHead(heading, intro) {
-    return '<div class="section-head"><h2>' + esc(heading) + "</h2>" +
+    return '<div class="section-head reveal"><h2>' + esc(heading) + "</h2>" +
       (intro ? '<p class="section-intro">' + esc(intro) + "</p>" : "") + "</div>";
+  }
+
+  function renderMarquee(c) {
+    var words = [];
+    if (c.skills && c.skills.visible && (c.skills.items || []).length) words = c.skills.items;
+    else if (c.services && c.services.visible) words = (c.services.items || []).map(function (s) { return s.title; });
+    words = words.filter(Boolean);
+    if (words.length < 2) return "";
+    var set = words.map(function (w) { return "<span>" + esc(w) + "</span><b>*</b>"; }).join("");
+    return '<div class="marquee" aria-label="Skills ticker"><div class="marquee-track">' +
+      '<div class="marquee-set">' + set + "</div>" +
+      '<div class="marquee-set" aria-hidden="true">' + set + "</div>" +
+      "</div></div>";
   }
 
   function render(c) {
@@ -73,80 +97,90 @@
 
     var html = "";
 
-    /* Hero */
+    /* Hero: badge, kinetic headline (name + role line), subtext, CTAs, visual card */
     if (c.hero && c.hero.visible) {
       var h = c.hero;
-      var avatar = h.avatarUrl
-        ? '<div class="avatar"><img src="' + esc(h.avatarUrl) + '" alt="' + esc(h.name) + '"></div>'
-        : '<div class="avatar" aria-hidden="true">' + esc(initials(h.name)) + "</div>";
+      var visualInner = h.avatarUrl
+        ? '<img src="' + esc(h.avatarUrl) + '" alt="' + esc(h.name) + '" loading="eager" decoding="async">'
+        : '<div class="hero-initials" aria-hidden="true">' + esc(initials(h.name)) + "</div>";
       html += '<section class="hero" id="home"><div class="wrap hero-grid"><div>' +
-        (h.eyebrow ? '<span class="hero-eyebrow">' + esc(h.eyebrow) + "</span>" : "") +
-        "<h1>" + esc(h.name) + "</h1>" +
-        (h.role ? '<p class="hero-role">' + esc(h.role) + "</p>" : "") +
+        (h.eyebrow ? '<span class="hero-badge"><span class="dot" aria-hidden="true"></span>' + esc(h.eyebrow) + "</span>" : "") +
+        "<h1>" + kineticName(h.name) + (h.role ? '<span class="hero-role">' + esc(h.role) + "</span>" : "") + "</h1>" +
         (h.tagline ? '<p class="hero-tagline">' + esc(h.tagline) + "</p>" : "") +
         '<div class="hero-ctas">' +
         (h.primaryCtaText && h.primaryCtaLink ? '<a class="btn btn-primary" href="' + esc(h.primaryCtaLink) + '">' + esc(h.primaryCtaText) + "</a>" : "") +
         (h.secondaryCtaText && h.secondaryCtaLink ? '<a class="btn btn-ghost" href="' + esc(h.secondaryCtaLink) + '">' + esc(h.secondaryCtaText) + "</a>" : "") +
-        "</div></div><div>" + avatar + "</div></div></section>";
+        "</div></div>" +
+        '<div class="hero-visual-wrap"><div class="hero-visual">' + visualInner + "</div></div>" +
+        "</div></section>";
+      html += renderMarquee(c);
     }
 
     /* About */
     if (c.about && c.about.visible) {
       var a = c.about;
       var paras = (a.paragraphs || []).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
-      var stats = (a.stats || []).map(function (s) {
-        return '<div class="stat"><b>' + esc(s.value) + "</b><span>" + esc(s.label) + "</span></div>";
-      }).join("");
-      var img = a.imageUrl ? '<div class="about-img"><img src="' + esc(a.imageUrl) + '" alt=""></div>' : "";
+      var stats = (a.stats || []).length
+        ? '<div class="stats reveal">' + a.stats.map(function (s) {
+            return '<div class="stat"><b>' + esc(s.value) + "</b><span>" + esc(s.label) + "</span></div>";
+          }).join("") + "</div>"
+        : "";
+      var img = a.imageUrl
+        ? '<div class="about-img reveal"><img src="' + esc(a.imageUrl) + '" alt="" loading="lazy" decoding="async"></div>'
+        : "";
       html += '<section id="about"><div class="wrap">' + sectionHead(a.heading, "") +
-        '<div class="about-grid"><div class="about-text">' + paras +
-        (stats ? '<div class="stats">' + stats + "</div>" : "") +
-        "</div>" + img + "</div></div></section>";
+        '<div class="about-grid">' + img + '<div class="about-text reveal" style="--d:.08s">' + paras + stats + "</div></div></div></section>";
     }
 
-    /* Skills */
+    /* Skills: scroll-snap row (also feeds the marquee above) */
     if (c.skills && c.skills.visible && (c.skills.items || []).length) {
       html += '<section id="skills"><div class="wrap">' + sectionHead(c.skills.heading, c.skills.intro) +
-        '<div class="skill-list">' + c.skills.items.map(function (s) { return '<span class="skill">' + esc(s) + "</span>"; }).join("") +
+        '<div class="skill-scroller reveal">' + c.skills.items.map(function (s) { return '<span class="skill">' + esc(s) + "</span>"; }).join("") +
         "</div></div></section>";
     }
 
-    /* Projects */
+    /* Projects: sticky stack */
     if (c.projects && c.projects.visible && (c.projects.items || []).length) {
-      var cards = c.projects.items.map(function (p) {
+      var cards = c.projects.items.map(function (p, idx) {
         var cover = p.imageUrl
-          ? '<div class="project-cover"><img src="' + esc(p.imageUrl) + '" alt="' + esc(p.title) + '"></div>'
-          : '<div class="project-cover"><span class="cover-initials">' + esc(initials(p.title)) + "</span></div>";
+          ? '<div class="project-cover"><img src="' + esc(p.imageUrl) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async"></div>'
+          : '<div class="project-cover"><div class="cover-initials">' + esc(initials(p.title)) + "</div></div>";
         var tags = (p.tech || []).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("");
         var links = "";
-        if (p.liveLink && !isPlaceholderLink(p.liveLink)) links += '<a class="live" href="' + esc(p.liveLink) + '" target="_blank" rel="noopener">Live site</a>';
-        if (p.link && !isPlaceholderLink(p.link)) links += '<a href="' + esc(p.link) + '" target="_blank" rel="noopener">Project details</a>';
-        return '<article class="project' + (p.featured ? " featured" : "") + '">' + cover +
-          '<div class="project-body"><h3>' + esc(p.title) + "</h3>" +
+        if (p.liveLink && !isPlaceholderLink(p.liveLink)) links += '<a class="btn btn-primary btn-small" href="' + esc(p.liveLink) + '" target="_blank" rel="noopener">Live site</a>';
+        if (p.link && !isPlaceholderLink(p.link)) links += '<a class="btn btn-ghost btn-small" href="' + esc(p.link) + '" target="_blank" rel="noopener">Project details</a>';
+        return '<article class="project-card reveal' + (p.featured ? " featured" : "") + '" style="--i:' + idx + ";--d:" + (idx * 0.06).toFixed(2) + 's">' + cover +
+          '<div class="project-body">' +
+          (p.featured ? '<div class="project-featured-tag">Featured project</div>' : "") +
+          "<h3>" + esc(p.title) + "</h3>" +
           '<p class="project-desc">' + esc(p.description) + "</p>" +
           (tags ? '<div class="tech-tags">' + tags + "</div>" : "") +
-          (links ? '<div class="project-links">' + links + "</div>" : '<p class="sample-note">Sample project — add your links in the admin panel.</p>') +
+          (links ? '<div class="project-links">' + links + "</div>" : '<p class="sample-note">Sample project. Add your links in the admin panel.</p>') +
           "</div></article>";
       }).join("");
       html += '<section id="work"><div class="wrap">' + sectionHead(c.projects.heading, c.projects.intro) +
-        '<div class="project-grid">' + cards + "</div></div></section>";
+        '<div class="project-stack">' + cards + "</div></div></section>";
     }
 
-    /* Services */
+    /* Services: staggered tiles, three tones cycling */
     if (c.services && c.services.visible && (c.services.items || []).length) {
+      var tones = ["tone-surface", "tone-ink", "tone-accent"];
       html += '<section id="services"><div class="wrap">' + sectionHead(c.services.heading, c.services.intro) +
-        '<div class="row-list">' + c.services.items.map(function (s) {
-          return '<div class="row-item"><h3>' + esc(s.title) + "</h3><p>" + esc(s.description) + "</p></div>";
+        '<div class="service-grid">' + c.services.items.map(function (s, i) {
+          return '<div class="service-tile reveal ' + tones[i % 3] + '" style="--d:' + (i * 0.07).toFixed(2) + 's"><h3>' + esc(s.title) + "</h3><p>" + esc(s.description) + "</p></div>";
         }).join("") + "</div></div></section>";
     }
 
     /* Experience */
     if (c.experience && c.experience.visible && (c.experience.items || []).length) {
       html += '<section id="experience"><div class="wrap">' + sectionHead(c.experience.heading, "") +
-        '<div class="row-list">' + c.experience.items.map(function (e) {
-          return '<div class="row-item"><div><h3>' + esc(e.role) + "</h3>" +
-            '<div class="exp-company">' + esc(e.company) + "</div></div>" +
-            '<div><div class="exp-meta">' + esc(e.period) + "</div><p>" + esc(e.description) + "</p></div></div>";
+        '<div class="exp-list reveal">' + c.experience.items.map(function (e) {
+          return '<div class="exp-item">' +
+            (e.period ? '<div class="exp-period">' + esc(e.period) + "</div>" : "") +
+            "<h3>" + esc(e.role) + "</h3>" +
+            (e.company ? '<div class="exp-company">' + esc(e.company) + "</div>" : "") +
+            (e.description ? "<p>" + esc(e.description) + "</p>" : "") +
+            "</div>";
         }).join("") + "</div></div></section>";
     }
 
@@ -155,7 +189,7 @@
       var inner = "";
       if (b.heading) inner += "<h2>" + esc(b.heading) + "</h2>";
       if (b.type === "image" && b.imageUrl) {
-        inner += '<figure><img src="' + esc(b.imageUrl) + '" alt="' + esc(b.heading || "") + '">' +
+        inner += '<figure><img src="' + esc(b.imageUrl) + '" alt="' + esc(b.heading || "") + '" loading="lazy" decoding="async">' +
           (b.caption ? "<figcaption>" + esc(b.caption) + "</figcaption>" : "") + "</figure>";
       } else {
         if (b.text) inner += "<p>" + esc(b.text) + "</p>";
@@ -164,7 +198,7 @@
       if (b.type === "button" && b.buttonText && b.buttonLink) {
         inner += '<a class="btn btn-primary" href="' + esc(b.buttonLink) + '">' + esc(b.buttonText) + "</a>";
       }
-      html += '<section id="block-' + esc(b.id) + '"><div class="wrap"><div class="block">' + inner + "</div></div></section>";
+      html += '<section id="block-' + esc(b.id) + '"><div class="wrap"><div class="block reveal">' + inner + "</div></div></section>";
     });
 
     /* Contact */
@@ -178,14 +212,14 @@
         return '<a class="btn btn-ghost btn-small" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + "</a>";
       }).join("");
       html += '<section id="contact"><div class="wrap">' + sectionHead(ct.heading, ct.text) +
-        '<div class="contact-grid"><div><div class="contact-details">' + details + "</div>" +
+        '<div class="contact-grid"><div class="reveal"><div class="contact-details">' + details + "</div>" +
         (socials ? '<div class="social-row">' + socials + "</div>" : "") + "</div>" +
-        '<form class="contact-form" id="contactForm">' +
-        '<label>Your name<input required name="from" type="text" placeholder="Your name"></label>' +
-        '<label>Email<input required name="reply" type="email" placeholder="you@example.com"></label>' +
-        '<label>Message<textarea required name="message" rows="5" placeholder="Tell me about your project…"></textarea></label>' +
+        '<form class="contact-form reveal" style="--d:.08s" id="contactForm">' +
+        '<label>Your name<input required name="from" type="text" placeholder="Your name" autocomplete="name"></label>' +
+        '<label>Email<input required name="reply" type="email" placeholder="you@example.com" autocomplete="email"></label>' +
+        '<label>Message<textarea required name="message" rows="5" placeholder="Tell me about your project"></textarea></label>' +
         '<button class="btn btn-primary" type="submit">Send message</button>' +
-        '<p class="form-note">Opens your email app addressed to ' + esc(ct.email || "me") + " — no account or server needed. For an on-page form later, connect a free service like Formspree (see README).</p>" +
+        '<p class="form-note">Opens your email app addressed to ' + esc(ct.email || "me") + ". No account or server is needed. For an on-page form later, connect a free service like Formspree (see README).</p>" +
         "</form></div></div></section>";
     }
 
@@ -200,13 +234,29 @@
         ev.preventDefault();
         var d = new FormData(form);
         var subject = encodeURIComponent("Website enquiry from " + d.get("from"));
-        var body = encodeURIComponent(String(d.get("message")) + "\n\n— " + d.get("from") + " (" + d.get("reply") + ")");
+        var body = encodeURIComponent(String(d.get("message")) + "\n\n- " + d.get("from") + " (" + d.get("reply") + ")");
         window.location.href = "mailto:" + (c.contact.email || "") + "?subject=" + subject + "&body=" + body;
       });
     }
+    initReveals();
+  }
+
+  function initReveals() {
+    var els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      els.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    els.forEach(function (el) { io.observe(el); });
   }
 
   function load() {
+    document.documentElement.classList.add("js");
     var params = new URLSearchParams(location.search);
     var draft = null;
     try { draft = JSON.parse(localStorage.getItem("portfolio_draft_v1") || "null"); } catch (e) { draft = null; }
@@ -234,9 +284,9 @@
   else load();
 })();
 
-/* Exposed for the admin panel preview */
+/* Exposed for reference; the admin panel keeps its own synced copy. */
 window.PORTFOLIO_PRESETS = {
-  studio:   { label: "Studio (warm light)", bg: "#FAF7F2", surface: "#FFFFFF", surface2: "#F1EBE0", text: "#1A1712", muted: "#6B6459", accent: "#B5501E", accent2: "#315C4D", line: "#E5DCCB" },
+  studio:   { label: "Playful (default)", bg: "#ECEEF1", surface: "#FFFFFF", surface2: "#DCE1E8", text: "#15171C", muted: "#525B68", accent: "#2B50E0", accent2: "#15171C", line: "#C6CEDA" },
   midnight: { label: "Midnight (dark)", bg: "#101418", surface: "#171D24", surface2: "#1E2731", text: "#ECEFF2", muted: "#9AA6B2", accent: "#D98E4A", accent2: "#7FB3A3", line: "#28313C" },
   forest:   { label: "Forest", bg: "#F2F5EF", surface: "#FFFFFF", surface2: "#E3EBDD", text: "#16211A", muted: "#5D6C60", accent: "#1D5C4D", accent2: "#B5501E", line: "#D8E0D2" },
   ocean:    { label: "Ocean", bg: "#F4F7F9", surface: "#FFFFFF", surface2: "#DFE9EF", text: "#13202A", muted: "#5A6B77", accent: "#1F618D", accent2: "#C26A2D", line: "#D6E1E8" },

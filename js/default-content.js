@@ -1,68 +1,66 @@
-/* Default content used when content.json cannot be fetched (e.g. opening
-   the files locally). content.json in the repo root is the published
-   source of truth — keep this file as a sensible starting fallback. */
+/* Default content used when content.json cannot be fetched (for example when opening the files locally). content.json in the repo root is the published source of truth. This file is regenerated from it. */
 window.DEFAULT_CONTENT = {
   "site": {
-    "title": "Your Name — Portfolio",
-    "description": "Portfolio of Your Name — web developer and designer.",
+    "title": "Your Name - Portfolio",
+    "description": "Portfolio of Your Name, web developer and designer.",
     "navName": "Your Name"
   },
   "theme": {
     "preset": "studio",
-    "accent": "#B5501E",
+    "accent": "#2B50E0",
     "font": "sans",
-    "radius": 14
+    "radius": 20
   },
   "hero": {
     "visible": true,
     "eyebrow": "Available for new projects",
     "name": "Your Name",
-    "role": "Web Developer & Designer",
+    "role": "Web Developer and Designer",
     "tagline": "I build fast, clear websites that help people find what they need and take action.",
     "primaryCtaText": "View my work",
     "primaryCtaLink": "#work",
-    "secondaryCtaText": "Contact me",
+    "secondaryCtaText": "Contact",
     "secondaryCtaLink": "#contact",
-    "avatarUrl": ""
+    "avatarUrl": "https://picsum.photos/id/1/900/1120"
   },
   "about": {
     "visible": true,
     "heading": "About me",
     "paragraphs": [
-      "Hello — I am Your Name. Replace this text in the admin panel with a few sentences about who you are, what you do, and who you do it for.",
+      "Hello, I am Your Name. Replace this text in the admin panel with a few sentences about who you are, what you do, and who you do it for.",
       "Add a second paragraph about how you work, what tools you use, and what a client or employer can expect when working with you."
     ],
-    "imageUrl": "",
-    "stats": [
-      { "value": "3+", "label": "Years of experience" },
-      { "value": "20+", "label": "Projects completed" },
-      { "value": "10+", "label": "Happy clients" }
-    ]
+    "imageUrl": "https://picsum.photos/id/60/1000/820",
+    "stats": []
   },
   "skills": {
     "visible": true,
     "heading": "Skills",
     "intro": "Tools and technologies I work with day to day.",
     "items": [
-      "HTML & CSS",
+      "HTML and CSS",
       "JavaScript",
       "React",
       "WordPress",
       "Figma",
-      "Git & GitHub"
+      "Git and GitHub"
     ]
   },
   "projects": {
     "visible": true,
     "heading": "Selected work",
-    "intro": "A few projects to start with — add your own one by one in the admin panel.",
+    "intro": "A few projects to start with. Add your own one by one in the admin panel.",
     "items": [
       {
         "id": "p1",
         "title": "Sample Project One",
         "description": "Replace this with a short description of your project: what it is, who it was for, and what you built.",
-        "tech": ["HTML", "CSS", "JavaScript"],
-        "imageUrl": "",
+        "tech": [
+          "HTML",
+          "CSS",
+          "JavaScript"
+        ],
+        "imageUrl": "https://picsum.photos/id/180/1200/800",
         "link": "",
         "liveLink": "",
         "featured": true
@@ -71,8 +69,11 @@ window.DEFAULT_CONTENT = {
         "id": "p2",
         "title": "Sample Project Two",
         "description": "Replace this with a short description of your project: what it is, who it was for, and what you built.",
-        "tech": ["React", "REST API"],
-        "imageUrl": "",
+        "tech": [
+          "React",
+          "REST API"
+        ],
+        "imageUrl": "https://picsum.photos/id/8/1200/800",
         "link": "",
         "liveLink": "",
         "featured": false
@@ -81,8 +82,11 @@ window.DEFAULT_CONTENT = {
         "id": "p3",
         "title": "Sample Project Three",
         "description": "Replace this with a short description of your project: what it is, who it was for, and what you built.",
-        "tech": ["WordPress", "SEO"],
-        "imageUrl": "",
+        "tech": [
+          "WordPress",
+          "SEO"
+        ],
+        "imageUrl": "https://picsum.photos/id/1048/1200/800",
         "link": "",
         "liveLink": "",
         "featured": false
@@ -94,9 +98,18 @@ window.DEFAULT_CONTENT = {
     "heading": "What I can do for you",
     "intro": "",
     "items": [
-      { "title": "Website development", "description": "Fast, responsive websites built with clean code and care for detail." },
-      { "title": "Website redesign", "description": "A fresh, modern look for an existing site — without losing what already works." },
-      { "title": "Support & updates", "description": "Ongoing help keeping your site current, backed up, and working well." }
+      {
+        "title": "Website development",
+        "description": "Fast, responsive websites built with clean code and care for detail."
+      },
+      {
+        "title": "Website redesign",
+        "description": "A fresh, modern look for an existing site, without losing what already works."
+      },
+      {
+        "title": "Support and updates",
+        "description": "Ongoing help keeping your site current, backed up, and working well."
+      }
     ]
   },
   "experience": {
@@ -106,13 +119,13 @@ window.DEFAULT_CONTENT = {
       {
         "role": "Your Job Title",
         "company": "Company Name",
-        "period": "2023 — Present",
+        "period": "2023 - Present",
         "description": "One or two sentences about what you did in this role. Replace with your real experience in the admin panel."
       },
       {
         "role": "Your Job Title",
         "company": "Company Name",
-        "period": "2021 — 2023",
+        "period": "2021 - 2023",
         "description": "One or two sentences about what you did in this role. Replace with your real experience in the admin panel."
       }
     ]
@@ -138,8 +151,14 @@ window.DEFAULT_CONTENT = {
     "phone": "",
     "location": "Your City, Country",
     "socials": [
-      { "label": "GitHub", "url": "https://github.com/clothcalc" },
-      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/your-username" }
+      {
+        "label": "GitHub",
+        "url": "https://github.com/clothcalc"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/your-username"
+      }
     ]
   },
   "footer": {

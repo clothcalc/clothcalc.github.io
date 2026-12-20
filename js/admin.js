@@ -7,9 +7,9 @@
   "use strict";
 
   var PRESETS = {
-    studio:   { label: "Studio (warm light)", bg: "#FAF7F2", surface: "#FFFFFF", surface2: "#F1EBE0", text: "#1A1712", muted: "#6B6459", accent: "#B5501E", accent2: "#315C4D", line: "#E5DCCB" },
+    studio:   { label: "Playful (default)", bg: "#ECEEF1", surface: "#FFFFFF", surface2: "#DCE1E8", text: "#15171C", muted: "#525B68", accent: "#2B50E0", accent2: "#15171C", line: "#C6CEDA" },
     midnight: { label: "Midnight (dark)", bg: "#101418", surface: "#171D24", surface2: "#1E2731", text: "#ECEFF2", muted: "#9AA6B2", accent: "#D98E4A", accent2: "#7FB3A3", line: "#28313C" },
-    forest:   { label: "Forest", bg: "#F2F5EF", surface: "#FFFFFF", surface2: "#E3EBDD", text: "#16211A", muted: "#5D6C60", accent: "#1D5C4D", accent2: "#B5501E", line: "#D8E0D2" },
+    forest:   { label: "Forest", bg: "#F2F5EF", surface: "#FFFFFF", surface2: "#E3EBDD", text: "#16211A", muted: "#5D6C60", accent: "#1D5C4D", accent2: "#2B50E0", line: "#D8E0D2" },
     ocean:    { label: "Ocean", bg: "#F4F7F9", surface: "#FFFFFF", surface2: "#DFE9EF", text: "#13202A", muted: "#5A6B77", accent: "#1F618D", accent2: "#C26A2D", line: "#D6E1E8" },
     mono:     { label: "Minimal mono", bg: "#FFFFFF", surface: "#F6F6F6", surface2: "#EDEDED", text: "#111111", muted: "#666666", accent: "#111111", accent2: "#5A5A5A", line: "#E2E2E2" },
     rosewood: { label: "Rosewood", bg: "#FBF4F1", surface: "#FFFFFF", surface2: "#F5E4DC", text: "#2A1712", muted: "#7A5E55", accent: "#9C3B2E", accent2: "#5F6F52", line: "#EBD8D0" }
@@ -50,7 +50,7 @@
     box.innerHTML = msg;
   }
   function markDirty(note) {
-    $("saveState").textContent = note || "Unsaved changes — Save draft (browser) or Publish (live site).";
+    $("saveState").textContent = note || "Unsaved changes - Save draft (browser) or Publish (live site).";
   }
 
   /* ---------- tabs ---------- */
@@ -89,7 +89,7 @@
       if (el.type === "checkbox") el.checked = !!v;
       else if (v !== undefined && v !== null) el.value = v;
     });
-    $("accentPicker").value = content.theme.accent || "#B5501E";
+    $("accentPicker").value = content.theme.accent || "#2B50E0";
     $("radiusVal").textContent = content.theme.radius;
     document.getElementById("aboutParagraphs").value = (content.about.paragraphs || []).join("\n\n");
     document.getElementById("skillsArea").value = (content.skills.items || []).join("\n");
@@ -161,12 +161,12 @@
 
   function renderProjects() {
     $("projectsList").innerHTML = (content.projects.items || []).map(function (p, i) {
-      return '<div class="item-card"><p class="item-title"><span>Project ' + (i + 1) + " — " + esc(p.title || "(untitled)") + "</span>" +
+      return '<div class="item-card"><p class="item-title"><span>Project ' + (i + 1) + " - " + esc(p.title || "(untitled)") + "</span>" +
         (p.featured ? '<span style="color:var(--accent);font-size:13px">FEATURED</span>' : "") + "</p><div class=\"mini\">" +
         field("Project title", '<input type="text" data-list="projects" data-index="' + i + '" data-field="title" value="' + esc(p.title) + '">') +
         field("Description", '<textarea rows="3" data-list="projects" data-index="' + i + '" data-field="description">' + esc(p.description) + "</textarea>") +
         field("Technologies used <span class=\"hint\">(comma separated)</span>", '<input type="text" data-list="projects" data-index="' + i + '" data-field="tech" value="' + esc((p.tech || []).join(", ")) + '">') +
-        field("Photo / cover image URL <span class=\"hint\">(optional — leave empty for an initials cover)</span>", '<input type="url" data-list="projects" data-index="' + i + '" data-field="imageUrl" value="' + esc(p.imageUrl) + '" placeholder="https://…">') +
+        field("Photo / cover image URL <span class=\"hint\">(optional - leave empty for an initials cover)</span>", '<input type="url" data-list="projects" data-index="' + i + '" data-field="imageUrl" value="' + esc(p.imageUrl) + '" placeholder="https://…">') +
         field("…or upload a photo to GitHub", '<input type="file" accept="image/*" data-upload-list="projects" data-index="' + i + '" data-field="imageUrl">') +
         '<div class="grid2">' +
         field("Live site link", '<input type="url" data-list="projects" data-index="' + i + '" data-field="liveLink" value="' + esc(p.liveLink) + '" placeholder="https://…">') +
@@ -174,7 +174,7 @@
         "</div>" +
         '<label class="check" style="margin:0"><input type="checkbox" data-list="projects" data-index="' + i + '" data-field="featured"' + (p.featured ? " checked" : "") + "> Featured project (shown large)</label>" +
         itemButtons("projects", i) + "</div></div>";
-    }).join("") || '<p style="color:var(--muted)">No projects yet — add your first one below.</p>';
+    }).join("") || '<p style="color:var(--muted)">No projects yet - add your first one below.</p>';
   }
 
   function renderServices() {
@@ -193,7 +193,7 @@
         field("Job title / role", '<input type="text" data-list="experience" data-index="' + i + '" data-field="role" value="' + esc(e.role) + '">') +
         field("Company / place", '<input type="text" data-list="experience" data-index="' + i + '" data-field="company" value="' + esc(e.company) + '">') +
         "</div>" +
-        field("Period", '<input type="text" data-list="experience" data-index="' + i + '" data-field="period" value="' + esc(e.period) + '" placeholder="2023 — Present">') +
+        field("Period", '<input type="text" data-list="experience" data-index="' + i + '" data-field="period" value="' + esc(e.period) + '" placeholder="2023 - Present">') +
         field("What you did", '<textarea rows="3" data-list="experience" data-index="' + i + '" data-field="description">' + esc(e.description) + "</textarea>") +
         itemButtons("experience", i) + "</div></div>";
     }).join("") || '<p style="color:var(--muted)">No experience entries yet.</p>';
@@ -201,7 +201,7 @@
 
   function renderBlocks() {
     $("blocksList").innerHTML = (content.blocks || []).map(function (b, i) {
-      return '<div class="item-card"><p class="item-title">Block ' + (i + 1) + " — " + esc(b.type) + "</p><div class=\"mini\">" +
+      return '<div class="item-card"><p class="item-title">Block ' + (i + 1) + " - " + esc(b.type) + "</p><div class=\"mini\">" +
         '<label class="check" style="margin:0"><input type="checkbox" data-list="blocks" data-index="' + i + '" data-field="visible"' + (b.visible ? " checked" : "") + "> Visible on site</label>" +
         field("Block type", '<select data-list="blocks" data-index="' + i + '" data-field="type">' +
           ["text", "image", "button"].map(function (t) {
@@ -218,7 +218,7 @@
         field("Button link", '<input type="text" data-list="blocks" data-index="' + i + '" data-field="buttonLink" value="' + esc(b.buttonLink) + '" placeholder="#contact or https://…">') +
         "</div>" +
         itemButtons("blocks", i) + "</div></div>";
-    }).join("") || '<p style="color:var(--muted)">No custom blocks yet — add one below.</p>';
+    }).join("") || '<p style="color:var(--muted)">No custom blocks yet - add one below.</p>';
   }
 
   function renderSocials() {
@@ -262,7 +262,7 @@
     else list[idx][fieldName] = el.value;
     if (fieldName === "title" && el.getAttribute("data-list") === "projects") {
       var titleEl = el.closest(".item-card").querySelector(".item-title");
-      if (titleEl) titleEl.firstChild.textContent = "Project " + (idx + 1) + " — " + (el.value || "(untitled)") + " ";
+      if (titleEl) titleEl.firstChild.textContent = "Project " + (idx + 1) + " - " + (el.value || "(untitled)") + " ";
     }
     markDirty();
   });
@@ -303,7 +303,7 @@
   function saveDraft(silent) {
     try {
       localStorage.setItem(DRAFT_KEY, JSON.stringify(content));
-      $("saveState").textContent = "Draft saved in this browser at " + new Date().toLocaleTimeString() + ". Not live yet — use Publish.";
+      $("saveState").textContent = "Draft saved in this browser at " + new Date().toLocaleTimeString() + ". Not live yet - use Publish.";
       if (!silent) setStatus("Draft saved in this browser. Use <b>Preview draft</b> to check it, then <b>Publish to GitHub</b> to make it live.", "ok");
     } catch (err) {
       setStatus("Could not save draft (browser storage full or blocked): " + esc(err.message), "err");
@@ -320,7 +320,7 @@
     a.download = "content.json";
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-    setStatus("Downloaded <code>content.json</code>. Upload it to your repo (replace the existing file) to publish by hand — or paste your token in the Publish tab for one-click publishing.", "info");
+    setStatus("Downloaded <code>content.json</code>. Upload it to your repo (replace the existing file) to publish by hand - or paste your token in the Publish tab for one-click publishing.", "info");
   }
   $("btnImport").addEventListener("click", function () { $("importFile").click(); });
   $("importFile").addEventListener("change", function (e) {
@@ -397,9 +397,9 @@
       return r.json().catch(function () { return {}; }).then(function (data) {
         if (!r.ok) {
           var msg = (data && data.message) || ("HTTP " + r.status);
-          if (r.status === 401) msg = "Token rejected (401) — check it is valid, not expired, and has Contents read/write on this repo.";
-          if (r.status === 404) msg = "Repository or file not found (404) — check username/repository spelling, and that the token can access this repo.";
-          if (r.status === 403) msg = "Forbidden (403) — the token likely lacks Contents permission on this repo: " + msg;
+          if (r.status === 401) msg = "Token rejected (401) - check it is valid, not expired, and has Contents read/write on this repo.";
+          if (r.status === 404) msg = "Repository or file not found (404) - check username/repository spelling, and that the token can access this repo.";
+          if (r.status === 403) msg = "Forbidden (403) - the token likely lacks Contents permission on this repo: " + msg;
           throw new Error(msg);
         }
         return data;
@@ -435,7 +435,7 @@
       return ghFetch(cfg, url.split("?")[0], { method: "PUT", body: body });
     }).catch(function (err) {
       if (/404/.test(err.message) && !/Repository/.test(err.message)) {
-        /* File does not exist yet — create it without sha */
+        /* File does not exist yet - create it without sha */
         return ghFetch(cfg, url.split("?")[0], { method: "PUT", body: { message: message, content: base64, branch: cfg.branch } });
       }
       throw err;
@@ -460,14 +460,14 @@
     return putFile(cfg, "content.json", toBase64Utf8(JSON.stringify(content, null, 2)), "Update portfolio content from admin panel")
       .then(function (res) {
         var commitUrl = res && res.commit && res.commit.html_url;
-        setPublishStatus("Published. GitHub Pages will rebuild in 1–2 minutes, then refresh your site." +
+        setPublishStatus("Published. GitHub Pages will rebuild in 1-2 minutes, then refresh your site." +
           (commitUrl ? ' <a href="' + esc(commitUrl) + '" target="_blank" rel="noopener">View commit ↗</a>' : "") +
           '<br><a href="' + esc(publishedFileUrl(cfg, "")) + '" target="_blank" rel="noopener">' + esc(publishedFileUrl(cfg, "")) + "</a>", "ok");
         $("saveState").textContent = "Published to GitHub at " + new Date().toLocaleTimeString() + ". Refresh your live site in a minute or two.";
         saveDraft(true);
       })
       .catch(function (err) {
-        setPublishStatus("Publish failed: " + esc(err.message) + " Your draft is still saved in this browser — fix the settings above and try again.", "err");
+        setPublishStatus("Publish failed: " + esc(err.message) + " Your draft is still saved in this browser - fix the settings above and try again.", "err");
       });
   }
   $("btnPublish").addEventListener("click", publish);
@@ -504,7 +504,7 @@
       var reader = new FileReader();
       reader.onload = function () {
         applyUrl(String(reader.result));
-        setStatus("No GitHub settings yet, so the photo is embedded as a <b>preview only</b> in your draft. Add username/repo/token in the Publish tab and upload again to commit the actual file — embedded photos make content.json very large.", "warn");
+        setStatus("No GitHub settings yet, so the photo is embedded as a <b>preview only</b> in your draft. Add username/repo/token in the Publish tab and upload again to commit the actual file - embedded photos make content.json very large.", "warn");
         markDirty();
       };
       reader.readAsDataURL(file);
@@ -518,7 +518,7 @@
     }).then(function () {
       var url = publishedFileUrl(cfg, path);
       applyUrl(url);
-      setPublishStatus("Photo uploaded. It will appear once GitHub Pages rebuilds (1–2 minutes): <code>" + esc(path) + "</code>", "ok");
+      setPublishStatus("Photo uploaded. It will appear once GitHub Pages rebuilds (1-2 minutes): <code>" + esc(path) + "</code>", "ok");
       markDirty();
     }).catch(function (err) {
       setPublishStatus("Photo upload failed: " + esc(err.message), "err");
@@ -596,7 +596,7 @@
         content = clone(window.DEFAULT_CONTENT || {});
         source = "built-in sample content";
         refreshAll();
-        setStatus("Could not load content.json (normal when opening files locally). You are editing the built-in sample — Publish will create content.json in your repo, or use Export and upload it by hand.", "warn");
+        setStatus("Could not load content.json (normal when opening files locally). You are editing the built-in sample - Publish will create content.json in your repo, or use Export and upload it by hand.", "warn");
       });
   }
 

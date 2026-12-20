@@ -30,7 +30,7 @@ html.js .reveal.in{opacity:1;transform:none}
 /* Header: prompt-style */
 header.site{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
-.logo{font-weight:700;font-size:19px;color:var(--text);text-decoration:none}
+.logo{font-weight:700;font-size:19px;color:var(--text);text-decoration:none;white-space:nowrap;flex:none}
 .logo::before{content:"$ ";color:var(--muted)}
 .logo:hover{color:#fff}
 .nav-links{display:flex;gap:22px;align-items:center}
@@ -58,7 +58,7 @@ header.site{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:
 .hero-badge::before{content:">";color:var(--accent);font-weight:800}
 .hero-badge .dot{width:8px;height:8px;border-radius:0;background:var(--accent);flex:none}
 .hero h1{font-size:clamp(40px,6.5vw,76px);font-weight:700;letter-spacing:-.02em;line-height:1.08}
-.hero h1::after{content:"_";color:var(--accent);animation:blink 1.1s steps(1) infinite}
+.hero-role::after{content:" _";color:var(--accent);animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .h-letter{display:inline-block;animation:letterIn .55s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--ld,0s)}
 @keyframes letterIn{from{opacity:0;transform:translateY(.35em)}to{opacity:1;transform:none}}
@@ -163,7 +163,8 @@ header.site{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:
 .contact-details a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 .social-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 form.contact-form{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:grid;gap:17px}
-form.contact-form label{font-weight:700;font-size:14.5px;display:grid;gap:7px;color:var(--text)}
+form.contact-form label{font-weight:700;font-size:14.5px;display:block;color:var(--text)}
+form.contact-form label input,form.contact-form label textarea{margin-top:7px}
 form.contact-form label::before{content:"> ";color:var(--accent)}
 form.contact-form input,form.contact-form textarea{font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--text);width:100%;transition:border-color .2s ease}
 form.contact-form input::placeholder,form.contact-form textarea::placeholder{color:var(--muted);opacity:1}
@@ -199,7 +200,7 @@ footer.site{border-top:1px dashed var(--line);margin-top:104px;padding:32px 0 44
 
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
-  .h-letter,.marquee-track,.sk-bar,.hero h1::after{animation:none}
+  .h-letter,.marquee-track,.sk-bar,.hero-role::after{animation:none}
   html.js .reveal{opacity:1;transform:none;transition:none}
   .project-card{animation:none}
   .btn,.skill,.service-tile,.project-cover img{transition:none}

@@ -8,6 +8,7 @@
 
   var PRESETS = {
     studio:   { bg: "#0B0E13", surface: "#12161E", surface2: "#1A2130", text: "#E8ECF1", muted: "#9AA5B5", accent: "#6C86E8", accent2: "#1A2130", line: "#232B38" },
+    minimal:  { bg: "#FAFAFA", surface: "#FFFFFF", surface2: "#F1F2F4", text: "#111318", muted: "#5C6470", accent: "#111318", accent2: "#F1F2F4", line: "#E4E7EC" },
     midnight: { bg: "#101418", surface: "#171D24", surface2: "#1E2731", text: "#ECEFF2", muted: "#9AA6B2", accent: "#D98E4A", accent2: "#7FB3A3", line: "#28313C" },
     forest:   { bg: "#F2F5EF", surface: "#FFFFFF", surface2: "#E3EBDD", text: "#16211A", muted: "#5D6C60", accent: "#1D5C4D", accent2: "#B5501E", line: "#D8E0D2" },
     ocean:    { bg: "#F4F7F9", surface: "#FFFFFF", surface2: "#DFE9EF", text: "#13202A", muted: "#5A6B77", accent: "#1F618D", accent2: "#C26A2D", line: "#D6E1E8" },
@@ -297,6 +298,7 @@
 /* Exposed for reference; the admin panel keeps its own synced copy. */
 window.PORTFOLIO_PRESETS = {
   studio:   { label: "Dark tech (default)", bg: "#0B0E13", surface: "#12161E", surface2: "#1A2130", text: "#E8ECF1", muted: "#9AA5B5", accent: "#6C86E8", accent2: "#1A2130", line: "#232B38" },
+  minimal:  { label: "Minimal light (preview)", bg: "#FAFAFA", surface: "#FFFFFF", surface2: "#F1F2F4", text: "#111318", muted: "#5C6470", accent: "#111318", accent2: "#F1F2F4", line: "#E4E7EC" },
   midnight: { label: "Midnight (dark)", bg: "#101418", surface: "#171D24", surface2: "#1E2731", text: "#ECEFF2", muted: "#9AA6B2", accent: "#D98E4A", accent2: "#7FB3A3", line: "#28313C" },
   forest:   { label: "Forest", bg: "#F2F5EF", surface: "#FFFFFF", surface2: "#E3EBDD", text: "#16211A", muted: "#5D6C60", accent: "#1D5C4D", accent2: "#B5501E", line: "#D8E0D2" },
   ocean:    { label: "Ocean", bg: "#F4F7F9", surface: "#FFFFFF", surface2: "#DFE9EF", text: "#13202A", muted: "#5A6B77", accent: "#1F618D", accent2: "#C26A2D", line: "#D6E1E8" },

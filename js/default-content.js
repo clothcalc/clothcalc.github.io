@@ -6,10 +6,10 @@ window.DEFAULT_CONTENT = {
     "navName": "Your Name"
   },
   "theme": {
-    "preset": "terminal",
+    "preset": "cyberdeck",
     "accent": "#FFB000",
-    "font": "mono",
-    "radius": 4
+    "font": "sans",
+    "radius": 6
   },
   "hero": {
     "visible": true,

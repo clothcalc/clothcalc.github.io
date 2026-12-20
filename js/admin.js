@@ -8,6 +8,7 @@
 
   var PRESETS = {
     studio:   { label: "Dark tech (default)", bg: "#0B0E13", surface: "#12161E", surface2: "#1A2130", text: "#E8ECF1", muted: "#9AA5B5", accent: "#6C86E8", accent2: "#1A2130", line: "#232B38" },
+    cyberdeck:{ label: "Cyberdeck Hardware (preview)", bg: "#17181C", surface: "#1F2126", surface2: "#26282E", text: "#E8E6DF", muted: "#8B8FA3", accent: "#FFB000", accent2: "#26282E", line: "#33363F" },
     terminal: { label: "Terminal Mono (preview)", bg: "#0A0A0A", surface: "#121212", surface2: "#1A1A1A", text: "#FFB000", muted: "#B07D10", accent: "#FFB000", accent2: "#1A1A1A", line: "#463300" },
     midnight: { label: "Midnight (dark)", bg: "#101418", surface: "#171D24", surface2: "#1E2731", text: "#ECEFF2", muted: "#9AA6B2", accent: "#D98E4A", accent2: "#7FB3A3", line: "#28313C" },
     forest:   { label: "Forest", bg: "#F2F5EF", surface: "#FFFFFF", surface2: "#E3EBDD", text: "#16211A", muted: "#5D6C60", accent: "#1D5C4D", accent2: "#6C86E8", line: "#D8E0D2" },

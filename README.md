@@ -88,6 +88,28 @@ browser only. Only you, logged in on github.com, can change the live site:
    `assets/my-photo.jpg`) into the admin image fields and re-export.
 5. Wait 1-2 minutes and hard-refresh (Ctrl+F5) the live site.
 
+## Admin lock (view-only for visitors)
+
+The admin panel opens **locked** for everyone: customers can view the
+published settings, but every field is disabled and the Export tab is
+hidden. Only the owner unlocks editing with a password (unlock lasts for
+that browser session only). Even unlocked, edits stay local until the
+owner exports and uploads `content.json` on GitHub while logged in, so
+publishing security ultimately rests on the owner’s GitHub account, not
+on this lock. On a public static page any lock is a deterrent screen, not
+encryption.
+
+To change the owner password: compute a new salted hash and replace
+`ADMIN_PASS_HASH` at the top of the lock section in `js/admin.js`, then
+commit/push that one file change:
+
+```powershell
+node -e "console.log(require('crypto').createHash('sha256').update('clothcalc-portfolio-admin-v1:YOUR_NEW_PASSWORD').digest('hex'))"
+```
+
+Never commit the actual password itself anywhere, and do not reuse a
+password you use for other accounts.
+
 ## Editing your site
 
 Open `/admin.html` and use the tabs:

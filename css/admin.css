@@ -67,6 +67,14 @@ ol.steps b{color:var(--ink)}
 code{background:#EFEADD;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:13.5px}
 .toolbar{position:sticky;bottom:0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:14px 0 4px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .toolbar .save-state{color:var(--muted);font-size:14px;margin-right:auto}
+#lockBar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin-bottom:20px}
+.lock-badge{background:var(--ink);color:#F5F1E8;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;white-space:nowrap}
+body:not(.locked) .lock-badge{background:var(--ok)}
+.lock-text{color:var(--muted);font-size:14px;flex:1;min-width:220px}
+#unlockForm{display:flex;gap:10px;align-items:center}
+#unlockForm input{font:inherit;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#FBFAF6;min-width:180px}
+.lock-msg{color:var(--err);font-weight:650;font-size:14px}
+body.locked .panel input,body.locked .panel select,body.locked .panel textarea{opacity:.6}
 @media (max-width:860px){
   .layout{grid-template-columns:1fr}
   .sidebar{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:12px}

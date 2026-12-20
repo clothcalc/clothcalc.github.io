@@ -60,6 +60,71 @@
     });
   });
 
+  /* ---------- owner lock / unlock ----------
+     The panel opens locked (view-only) for everyone. The owner password
+     is verified as a salted SHA-256 hash and unlocks editing for this
+     browser session only (sessionStorage flag). This is a deterrent
+     gate for a static public page, not encryption: anyone determined
+     can enable fields in their own browser, but that only ever changes
+     their local draft. Publishing still requires the owner to export
+     and upload content.json while logged in on GitHub, and this panel
+     stores no GitHub credentials. To change the password, replace
+     ADMIN_PASS_HASH with sha256(ADMIN_SALT + ":" + newPassword). */
+  var ADMIN_SALT = "clothcalc-portfolio-admin-v1";
+  var ADMIN_PASS_HASH = "b7de51406e878572ee9b256bab97e4ba5ecf71a699b21192951a626bd6b837a6";
+  var UNLOCK_KEY = "pf_admin_unlocked";
+
+  function sha256Hex(str) {
+    if (!window.crypto || !crypto.subtle) return Promise.reject(new Error("secure context required"));
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    });
+  }
+
+  function setLocked(locked) {
+    document.body.classList.toggle("locked", locked);
+    document.querySelectorAll("main input, main select, main textarea, main button").forEach(function (el) {
+      if (el.closest && el.closest("#lockBar")) return;
+      el.disabled = locked;
+    });
+    var exportTab = document.querySelector('[data-tab="publish"]');
+    if (exportTab) exportTab.style.display = locked ? "none" : "";
+    $("btnLock").style.display = locked ? "none" : "";
+    $("unlockForm").style.display = locked ? "" : "none";
+    $("lockStateText").textContent = locked ? "View-only mode" : "Unlocked (this session)";
+    if (locked) {
+      var ov = document.querySelector('[data-tab="overview"]');
+      if (ov) ov.click();
+    }
+  }
+  function applyLockState() {
+    setLocked(sessionStorage.getItem(UNLOCK_KEY) !== "1");
+  }
+
+  $("unlockForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var v = $("adminPassword").value;
+    sha256Hex(ADMIN_SALT + ":" + v).then(function (h) {
+      if (h === ADMIN_PASS_HASH) {
+        sessionStorage.setItem(UNLOCK_KEY, "1");
+        $("adminPassword").value = "";
+        $("lockMsg").textContent = "";
+        setLocked(false);
+        setStatus("Unlocked for this browser session. Edits stay local until you export and upload on GitHub.", "ok");
+      } else {
+        $("lockMsg").textContent = "Incorrect password.";
+        $("adminPassword").value = "";
+      }
+    }).catch(function () {
+      $("lockMsg").textContent = "Password check needs HTTPS or localhost. Please open the published site.";
+    });
+  });
+  $("btnLock").addEventListener("click", function () {
+    sessionStorage.removeItem(UNLOCK_KEY);
+    setLocked(true);
+    setStatus("Panel locked. View-only mode is on.", "info");
+  });
+
   /* ---------- scalar bindings (data-bind) ---------- */
   function bindScalars() {
     document.querySelectorAll("[data-bind]").forEach(function (el) {
@@ -373,11 +438,13 @@
     renderStats(); renderProjects(); renderServices(); renderExperience(); renderBlocks(); renderSocials();
     $("sourceBadge").textContent = "Editing: " + source;
     updateOverviewSideInfo();
+    applyLockState();
     markDirty("Loaded from " + source + ". Unsaved changes stay as a browser draft until you export and upload them.");
   }
 
   function init() {
     bindScalars();
+    applyLockState();
 
     var draft = null;
     try { draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); } catch (e) { draft = null; }

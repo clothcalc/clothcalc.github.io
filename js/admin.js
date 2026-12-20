@@ -1,9 +1,8 @@
 /* Portfolio admin panel.
-   Edits the in-memory content object, saves a browser draft to
-   localStorage, and publishes by committing content.json (and uploaded
-   images) to GitHub via the Contents API. The token is session-only
-   (sessionStorage) and sent only to api.github.com, so visitors without
-   it can only ever preview drafts in their own browser. */
+   Edits the in-memory content object locally, saves a browser draft to
+   localStorage, and exports content.json for the owner to upload manually
+   on GitHub while logged in. This panel never connects to GitHub and
+   stores no credentials, so visitors can only preview their own drafts. */
 (function () {
   "use strict";
 
@@ -17,7 +16,6 @@
   };
 
   var DRAFT_KEY = "portfolio_draft_v1";
-  var GH_KEYS = { owner: "pf_gh_owner", repo: "pf_gh_repo", branch: "pf_gh_branch", token: "pf_gh_token" };
 
   var content = null;
   var source = "sample";
@@ -45,13 +43,10 @@
     box.className = "status show " + (kind || "info");
     box.innerHTML = msg;
   }
-  function setPublishStatus(msg, kind) {
-    var box = $("publishStatus");
-    box.className = "status show " + (kind || "info");
-    box.innerHTML = msg;
-  }
+  /* Status messages use setStatus above; there is no publish status
+     any more because this panel never writes to GitHub. */
   function markDirty(note) {
-    $("saveState").textContent = note || "Unsaved changes - Save draft (browser) or Publish (live site).";
+    $("saveState").textContent = note || "Unsaved changes - Save draft (browser), then Export and upload on GitHub to go live.";
   }
 
   /* ---------- tabs ---------- */
@@ -167,8 +162,7 @@
         field("Project title", '<input type="text" data-list="projects" data-index="' + i + '" data-field="title" value="' + esc(p.title) + '">') +
         field("Description", '<textarea rows="3" data-list="projects" data-index="' + i + '" data-field="description">' + esc(p.description) + "</textarea>") +
         field("Technologies used <span class=\"hint\">(comma separated)</span>", '<input type="text" data-list="projects" data-index="' + i + '" data-field="tech" value="' + esc((p.tech || []).join(", ")) + '">') +
-        field("Photo / cover image URL <span class=\"hint\">(optional - leave empty for an initials cover)</span>", '<input type="url" data-list="projects" data-index="' + i + '" data-field="imageUrl" value="' + esc(p.imageUrl) + '" placeholder="https://…">') +
-        field("…or upload a photo to GitHub", '<input type="file" accept="image/*" data-upload-list="projects" data-index="' + i + '" data-field="imageUrl">') +
+        field("Photo / cover image URL <span class=\"hint\">(optional - upload the photo to assets/ on GitHub first, then paste its path; leave empty for an initials cover)</span>", '<input type="url" data-list="projects" data-index="' + i + '" data-field="imageUrl" value="' + esc(p.imageUrl) + '" placeholder="assets/my-photo.jpg or https://…">') +
         '<div class="grid2">' +
         field("Live site link", '<input type="url" data-list="projects" data-index="' + i + '" data-field="liveLink" value="' + esc(p.liveLink) + '" placeholder="https://…">') +
         field("Project / case-study link", '<input type="url" data-list="projects" data-index="' + i + '" data-field="link" value="' + esc(p.link) + '" placeholder="https://…">') +
@@ -211,8 +205,7 @@
           }).join("") + "</select>") +
         field("Heading", '<input type="text" data-list="blocks" data-index="' + i + '" data-field="heading" value="' + esc(b.heading) + '">') +
         field("Text", '<textarea rows="4" data-list="blocks" data-index="' + i + '" data-field="text">' + esc(b.text) + "</textarea>") +
-        field("Photo URL <span class=\"hint\">(photo blocks)</span>", '<input type="url" data-list="blocks" data-index="' + i + '" data-field="imageUrl" value="' + esc(b.imageUrl) + '" placeholder="https://…">') +
-        field("…or upload a photo to GitHub", '<input type="file" accept="image/*" data-upload-list="blocks" data-index="' + i + '" data-field="imageUrl">') +
+        field("Photo URL <span class=\"hint\">(photo blocks - upload to assets/ on GitHub first, then paste its path)</span>", '<input type="url" data-list="blocks" data-index="' + i + '" data-field="imageUrl" value="' + esc(b.imageUrl) + '" placeholder="assets/my-photo.jpg or https://…">') +
         field("Caption <span class=\"hint\">(photo blocks)</span>", '<input type="text" data-list="blocks" data-index="' + i + '" data-field="caption" value="' + esc(b.caption) + '">') +
         '<div class="grid2">' +
         field("Button text <span class=\"hint\">(button blocks)</span>", '<input type="text" data-list="blocks" data-index="' + i + '" data-field="buttonText" value="' + esc(b.buttonText) + '">') +
@@ -304,8 +297,8 @@
   function saveDraft(silent) {
     try {
       localStorage.setItem(DRAFT_KEY, JSON.stringify(content));
-      $("saveState").textContent = "Draft saved in this browser at " + new Date().toLocaleTimeString() + ". Not live yet - use Publish.";
-      if (!silent) setStatus("Draft saved in this browser. Use <b>Preview draft</b> to check it, then <b>Publish to GitHub</b> to make it live.", "ok");
+      $("saveState").textContent = "Draft saved in this browser at " + new Date().toLocaleTimeString() + ". Not live yet - export and upload it on GitHub to go live.";
+      if (!silent) setStatus("Draft saved in this browser. Use <b>Preview draft</b> to check it, then <b>Export content.json</b> and upload it on github.com to make it live.", "ok");
     } catch (err) {
       setStatus("Could not save draft (browser storage full or blocked): " + esc(err.message), "err");
     }
@@ -321,7 +314,7 @@
     a.download = "content.json";
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-    setStatus("Downloaded <code>content.json</code>. Upload it to your repo (replace the existing file) to publish by hand - or paste your token in the Publish tab for one-click publishing.", "info");
+    setStatus("Downloaded <code>content.json</code>. On github.com (logged in as you), replace content.json in your repo with this file and commit. That manual upload is the only way changes go live.", "info");
   }
   $("btnImport").addEventListener("click", function () { $("importFile").click(); });
   $("importFile").addEventListener("change", function (e) {
@@ -333,14 +326,14 @@
         if (!parsed.site || !parsed.hero) throw new Error("This file does not look like a portfolio content.json");
         content = parsed; source = "imported file";
         refreshAll();
-        setStatus("Imported successfully. Review, then Save draft or Publish.", "ok");
+        setStatus("Imported successfully. Review, then Save draft, Preview, and Export when ready.", "ok");
       } catch (err) {
         setStatus("Import failed: " + esc(err.message), "err");
       }
     });
   });
   $("btnReset").addEventListener("click", function () {
-    if (!confirm("Reset all content to the sample defaults? Your edits will be lost (publish an export first if unsure).")) return;
+    if (!confirm("Reset all content to the sample defaults? Your edits will be lost (export first if unsure).")) return;
     content = clone(window.DEFAULT_CONTENT); source = "sample defaults";
     localStorage.removeItem(DRAFT_KEY);
     refreshAll();
@@ -355,225 +348,17 @@
   });
   $("btnExport").addEventListener("click", exportJson);
 
-  /* ---------- GitHub publishing ---------- */
-  function ghConfig() {
-    var owner = $("ghOwner").value.trim(), repo = $("ghRepo").value.trim();
-    var branch = $("ghBranch").value.trim() || "main";
-    var token = $("ghToken").value.trim();
-    return { owner: owner, repo: repo, branch: branch, token: token };
-  }
-  function persistGh() {
-    localStorage.setItem(GH_KEYS.owner, $("ghOwner").value.trim());
-    localStorage.setItem(GH_KEYS.repo, $("ghRepo").value.trim());
-    localStorage.setItem(GH_KEYS.branch, $("ghBranch").value.trim() || "main");
-    /* Token is session-only: kept in sessionStorage so it is never
-       persisted on this device beyond the current browser session.
-       Settings above are harmless public values and may persist. */
-    var tok = $("ghToken").value.trim();
-    if (tok) sessionStorage.setItem(GH_KEYS.token, tok);
-    else sessionStorage.removeItem(GH_KEYS.token);
-  }
-  function restoreGh() {
-    $("ghOwner").value = localStorage.getItem(GH_KEYS.owner) || "";
-    $("ghRepo").value = localStorage.getItem(GH_KEYS.repo) || "";
-    $("ghBranch").value = localStorage.getItem(GH_KEYS.branch) || "main";
-    /* Migrate any legacy permanently-stored token into the session,
-       then delete the permanent copy. */
-    var legacy = localStorage.getItem(GH_KEYS.token);
-    if (legacy) {
-      sessionStorage.setItem(GH_KEYS.token, legacy);
-      localStorage.removeItem(GH_KEYS.token);
-    }
-    $("ghToken").value = sessionStorage.getItem(GH_KEYS.token) || "";
-    updateOverviewSideInfo();
-  }
-  ["ghOwner", "ghRepo", "ghBranch", "ghToken"].forEach(function (id) {
-    $(id).addEventListener("input", function () { persistGh(); updateOverviewSideInfo(); });
-  });
-  $("btnForgetGh").addEventListener("click", function () {
-    Object.keys(GH_KEYS).forEach(function (k) {
-      localStorage.removeItem(GH_KEYS[k]);
-      sessionStorage.removeItem(GH_KEYS[k]);
-    });
-    restoreGh();
-    setPublishStatus("Token and repository settings removed from this browser session.", "info");
-  });
-
-  function ghFetch(cfg, path, opts) {
-    opts = opts || {};
-    return fetch("https://api.github.com" + path, {
-      method: opts.method || "GET",
-      headers: {
-        "Authorization": "Bearer " + cfg.token,
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28"
-      },
-      body: opts.body ? JSON.stringify(opts.body) : undefined
-    }).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (data) {
-        if (!r.ok) {
-          var msg = (data && data.message) || ("HTTP " + r.status);
-          if (r.status === 401) msg = "Token rejected (401) - check it is valid, not expired, and has Contents read/write on this repo.";
-          if (r.status === 404) msg = "Repository or file not found (404) - check username/repository spelling, and that the token can access this repo.";
-          if (r.status === 403) msg = "Forbidden (403) - the token likely lacks Contents permission on this repo: " + msg;
-          throw new Error(msg);
-        }
-        return data;
-      });
-    });
-  }
-
-  function toBase64Utf8(str) {
-    var bytes = new TextEncoder().encode(str);
-    var bin = "";
-    var chunk = 0x8000;
-    for (var i = 0; i < bytes.length; i += chunk) {
-      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
-    }
-    return btoa(bin);
-  }
-  function fileToBase64(file) {
-    return file.arrayBuffer().then(function (buf) {
-      var bytes = new Uint8Array(buf), bin = "";
-      var chunk = 0x8000;
-      for (var i = 0; i < bytes.length; i += chunk) {
-        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
-      }
-      return btoa(bin);
-    });
-  }
-
-  function putFile(cfg, path, base64, message) {
-    var url = "/repos/" + encodeURIComponent(cfg.owner) + "/" + encodeURIComponent(cfg.repo) + "/contents/" + path.split("/").map(encodeURIComponent).join("/") + "?ref=" + encodeURIComponent(cfg.branch);
-    return ghFetch(cfg, url).then(function (existing) {
-      var body = { message: message, content: base64, branch: cfg.branch };
-      if (existing && existing.sha) body.sha = existing.sha;
-      return ghFetch(cfg, url.split("?")[0], { method: "PUT", body: body });
-    }).catch(function (err) {
-      if (/404/.test(err.message) && !/Repository/.test(err.message)) {
-        /* File does not exist yet - create it without sha */
-        return ghFetch(cfg, url.split("?")[0], { method: "PUT", body: { message: message, content: base64, branch: cfg.branch } });
-      }
-      throw err;
-    });
-  }
-
-  function publishedFileUrl(cfg, path) {
-    var base = "https://" + cfg.owner + ".github.io";
-    if (cfg.repo.toLowerCase() === (cfg.owner + ".github.io").toLowerCase()) return base + "/" + path;
-    return base + "/" + cfg.repo + "/" + path;
-  }
-
-  function publish() {
-    var cfg = ghConfig();
-    if (!cfg.owner || !cfg.repo || !cfg.token) {
-      setPublishStatus("Add your GitHub username, repository name and token first (see steps below), or use <b>Export content.json</b> and upload it by hand on github.com.", "warn");
-      document.querySelector('[data-tab="publish"]').click();
-      return Promise.resolve();
-    }
-    persistGh();
-    setPublishStatus("Publishing content.json to " + esc(cfg.owner + "/" + cfg.repo) + " (" + esc(cfg.branch) + ")…", "info");
-    return putFile(cfg, "content.json", toBase64Utf8(JSON.stringify(content, null, 2)), "Update portfolio content from admin panel")
-      .then(function (res) {
-        var commitUrl = res && res.commit && res.commit.html_url;
-        setPublishStatus("Published. GitHub Pages will rebuild in 1-2 minutes, then refresh your site." +
-          (commitUrl ? ' <a href="' + esc(commitUrl) + '" target="_blank" rel="noopener">View commit ↗</a>' : "") +
-          '<br><a href="' + esc(publishedFileUrl(cfg, "")) + '" target="_blank" rel="noopener">' + esc(publishedFileUrl(cfg, "")) + "</a>", "ok");
-        $("saveState").textContent = "Published to GitHub at " + new Date().toLocaleTimeString() + ". Refresh your live site in a minute or two.";
-        saveDraft(true);
-      })
-      .catch(function (err) {
-        setPublishStatus("Publish failed: " + esc(err.message) + " Your draft is still saved in this browser - fix the settings above and try again.", "err");
-      });
-  }
-  $("btnPublish").addEventListener("click", publish);
-  $("btnPublishTop").addEventListener("click", function () {
-    document.querySelector('[data-tab="publish"]').click();
-    publish();
-  });
-  $("btnPublish2").addEventListener("click", publish);
-
-  $("btnTestGh").addEventListener("click", function () {
-    var cfg = ghConfig();
-    if (!cfg.owner || !cfg.repo || !cfg.token) {
-      setPublishStatus("Fill in username, repository and token first.", "warn");
-      return;
-    }
-    persistGh();
-    setPublishStatus("Testing connection…", "info");
-    ghFetch(cfg, "/repos/" + encodeURIComponent(cfg.owner) + "/" + encodeURIComponent(cfg.repo))
-      .then(function (repo) {
-        setPublishStatus("Connected to <b>" + esc(repo.full_name) + "</b>. Default branch: " + esc(repo.default_branch || cfg.branch) + ". You can publish now.", "ok");
-      })
-      .catch(function (err) {
-        setPublishStatus("Connection failed: " + esc(err.message), "err");
-      });
-  });
-
-  /* ---------- image uploads ---------- */
-  function sanitizeFilename(name) {
-    return name.toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "") || "image.png";
-  }
-  function handleImageFile(file, applyUrl) {
-    var cfg = ghConfig();
-    if (!cfg.owner || !cfg.repo || !cfg.token) {
-      var reader = new FileReader();
-      reader.onload = function () {
-        applyUrl(String(reader.result));
-        setStatus("No GitHub settings yet, so the photo is embedded as a <b>preview only</b> in your draft. Add username/repo/token in the Publish tab and upload again to commit the actual file - embedded photos make content.json very large.", "warn");
-        markDirty();
-      };
-      reader.readAsDataURL(file);
-      return;
-    }
-    persistGh();
-    var path = "assets/" + Date.now().toString(36) + "-" + sanitizeFilename(file.name);
-    setPublishStatus("Uploading " + esc(file.name) + " to your repo…", "info");
-    fileToBase64(file).then(function (b64) {
-      return putFile(cfg, path, b64, "Add portfolio image " + path);
-    }).then(function () {
-      var url = publishedFileUrl(cfg, path);
-      applyUrl(url);
-      setPublishStatus("Photo uploaded. It will appear once GitHub Pages rebuilds (1-2 minutes): <code>" + esc(path) + "</code>", "ok");
-      markDirty();
-    }).catch(function (err) {
-      setPublishStatus("Photo upload failed: " + esc(err.message), "err");
-    });
-  }
-
-  document.addEventListener("change", function (e) {
-    var el = e.target;
-    if (!el.getAttribute) return;
-    if (el.hasAttribute("data-upload")) {
-      var path = el.getAttribute("data-upload");
-      if (!el.files || !el.files[0]) return;
-      handleImageFile(el.files[0], function (url) {
-        setPath(content, path, url);
-        var input = document.querySelector('[data-bind="' + path + '"]');
-        if (input) input.value = url;
-        markDirty();
-      });
-      el.value = "";
-    } else if (el.hasAttribute("data-upload-list")) {
-      var list = listFor(el.getAttribute("data-upload-list"));
-      var idx = Number(el.getAttribute("data-index"));
-      var fname = el.getAttribute("data-field");
-      if (!list || !list[idx] || !el.files || !el.files[0]) return;
-      handleImageFile(el.files[0], function (url) {
-        list[idx][fname] = url;
-        rerender(el.getAttribute("data-upload-list"));
-        markDirty();
-      });
-      el.value = "";
-    }
+  /* ---------- export shortcuts (the owner uploads manually on GitHub) ---------- */
+  ["btnExportTop", "btnExportToolbar"].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener("click", exportJson);
   });
 
   /* ---------- overview side info ---------- */
   function updateOverviewSideInfo() {
     if (!content) return;
-    var cfg = { owner: localStorage.getItem(GH_KEYS.owner) || "", repo: localStorage.getItem(GH_KEYS.repo) || "" };
     $("kvSource").textContent = source;
-    $("kvUrl").textContent = (cfg.owner && cfg.repo) ? publishedFileUrl(cfg, "") : "Set this up in the Publish tab";
+    $("kvUrl").textContent = (location.protocol.indexOf("http") === 0) ? (location.origin + location.pathname.replace(/[^/]*$/, "")) : "https://clothcalc.github.io/";
     var vis = [];
     [["Hero", content.hero.visible], ["About", content.about.visible], ["Skills", content.skills.visible],
      ["Work", content.projects.visible], ["Services", content.services.visible], ["Experience", content.experience.visible],
@@ -588,12 +373,11 @@
     renderStats(); renderProjects(); renderServices(); renderExperience(); renderBlocks(); renderSocials();
     $("sourceBadge").textContent = "Editing: " + source;
     updateOverviewSideInfo();
-    markDirty("Loaded from " + source + ". Unsaved changes go to draft (browser) or Publish (live).");
+    markDirty("Loaded from " + source + ". Unsaved changes stay as a browser draft until you export and upload them.");
   }
 
   function init() {
     bindScalars();
-    restoreGh();
 
     var draft = null;
     try { draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); } catch (e) { draft = null; }
@@ -601,7 +385,7 @@
     if (draft && draft.site && draft.hero) {
       content = draft; source = "saved draft in this browser";
       refreshAll();
-      setStatus("You have a saved draft in this browser. It is <b>not live</b> until you Publish. Use “Reset to sample content” in the Publish tab to discard it.", "warn");
+      setStatus("You have a saved draft in this browser. It is <b>not live</b> until you export and upload it on GitHub. Use “Reset to sample content” in the Export tab to discard it.", "warn");
       return;
     }
 
@@ -612,7 +396,7 @@
         content = clone(window.DEFAULT_CONTENT || {});
         source = "built-in sample content";
         refreshAll();
-        setStatus("Could not load content.json (normal when opening files locally). You are editing the built-in sample - Publish will create content.json in your repo, or use Export and upload it by hand.", "warn");
+        setStatus("Could not load content.json (normal when opening files locally). You are editing the built-in sample - Export and upload it by hand on github.com to create content.json in your repo.", "warn");
       });
   }
 

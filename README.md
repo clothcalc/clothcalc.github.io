@@ -1,9 +1,10 @@
 # My Portfolio Website
 
 A free portfolio site hosted on **GitHub Pages**, with an **admin panel**
-(`/admin.html`) that edits every section of the site and publishes changes
-by committing `content.json` to this repository. No server, no database,
-no monthly cost.
+(`/admin.html`) that edits every section of the site locally in the browser
+and exports `content.json` for the owner to upload to this repository by
+hand while logged in on GitHub. No server, no database, no monthly cost,
+and the panel holds no GitHub credentials.
 
 ## Hosting decision: GitHub Pages vs Cloudflare
 
@@ -14,9 +15,11 @@ no monthly cost.
 | Custom domain | Supported (you buy the domain) | Supported |
 | Backend / database | No - static files only | No (Workers needed) |
 
-A static host cannot save admin edits by itself, so the admin panel
-commits changes to `content.json` in this repo via the GitHub API.
-GitHub Pages then re-publishes automatically (1-2 minutes).
+A static host cannot save admin edits by itself, so the owner exports
+`content.json` from the panel and commits it to this repo manually on
+github.com. GitHub Pages then re-publishes automatically (1-2 minutes).
+Visitors using the panel can only preview drafts in their own browser;
+they cannot change the repo or the live site.
 
 Add Cloudflare later only if you want: a custom domain with DNS managed
 there, or Workers for a hosted contact form. It is **not** required to launch.
@@ -29,10 +32,10 @@ there, or Workers for a hosted contact form. It is **not** required to launch.
 | `admin.html` | Admin panel - edit every section here |
 | `content.json` | All site content (text, projects, theme). Edited by the admin panel; this is the published source of truth |
 | `js/app.js` | Renders the public site from `content.json` |
-| `js/admin.js` | Admin panel logic + GitHub publishing |
+| `js/admin.js` | Admin panel logic (local drafts, preview, export/import; no GitHub connection, no credentials) |
 | `js/default-content.js` | Fallback sample content if `content.json` can't be loaded (e.g. opening files locally) |
 | `css/style.css`, `css/admin.css` | Site and admin styling |
-| `assets/` | Photos uploaded through the admin panel land here |
+| `assets/` | Photos you upload to the repo yourself on GitHub (referenced by path from the admin panel) |
 
 ## Step 1 - Create the GitHub repository
 
@@ -69,28 +72,21 @@ after pushing. (No workflow file is needed; branch deployment is enough.)
 
 Wait 1-2 minutes, then open `https://clothcalc.github.io/`.
 
-## Step 4 - Allow the admin panel to publish (once, 2 minutes)
+## Step 4 - Update the site manually via GitHub (your workflow)
+
+The admin panel stores no GitHub credentials and never connects to GitHub.
+Anyone can open it, but their edits stay as a local draft in their own
+browser only. Only you, logged in on github.com, can change the live site:
 
 1. Open your live site → **Admin** (top-right), or `<your-site>/admin.html`.
-2. Go to the **Publish to GitHub** tab.
-3. Create a token on GitHub: **Settings → Developer settings →
-   Personal access tokens → Fine-grained tokens → Generate new token**
-   - Repository access: only this portfolio repo
-   - Permissions → Contents: **Read and write** (nothing else)
-   - Set an expiry date
-4. Paste username, repository name and the token, click **Test connection**,
-   then **Publish to GitHub now**.
-
-The token is kept only in your browser session (`sessionStorage`, cleared
-when the session ends) and is sent only to `api.github.com`. Visitors who
-open the admin panel without the token can only preview edits in their own
-browser; they cannot publish to this repo or change the live site. Never
-share the token or commit it to the repo. Revoke/replace it on GitHub any
-time.
-
-> No token handy? In the admin panel click **Export content.json**, then
-> on github.com open `content.json` → pencil (edit) → replace all → Commit.
-> Uploaded photos can be added by hand under `assets/` the same way.
+2. Edit, **Save draft**, **Preview draft**, then **Export content.json**.
+3. On github.com (logged in as you): open the `clothcalc.github.io` repo,
+   open `content.json`, click the pencil, replace all with the exported
+   file, and commit to `main`.
+4. Photos: upload them to the repo’s `assets/` folder on github.com first
+   (Add file → Upload files), then paste their path (for example
+   `assets/my-photo.jpg`) into the admin image fields and re-export.
+5. Wait 1-2 minutes and hard-refresh (Ctrl+F5) the live site.
 
 ## Editing your site
 
@@ -103,16 +99,17 @@ Open `/admin.html` and use the tabs:
 - **About** - paragraphs, side photo, “numbers” (stats)
 - **Skills** - one skill per line
 - **Projects / My work** - add projects one by one: title, description,
-  technologies, photo (URL or upload), live link, “featured” flag,
+  technologies, photo (paste a URL or an `assets/` path you uploaded), live link, “featured” flag,
   move up/down, delete
 - **Services / Experience** - add, edit, reorder entries
 - **Custom blocks** - add text, photo or button blocks anywhere
   (rendered between Experience and Contact)
 - **Contact & socials** - email, phone, location, social profile buttons
-- **Publish to GitHub** - draft preview, export/import, publish
+- **Export & upload** - draft preview, export/import, manual GitHub upload steps
 
 Workflow: edit → **Save draft** (browser only) → **Preview draft** →
-**Publish to GitHub** → wait 1-2 minutes → refresh the live site.
+**Export content.json** → upload it on github.com while logged in →
+wait 1-2 minutes → refresh the live site.
 
 Every section also has a **Show this section** switch at the top of its
 tab, so you can hide a section without deleting its content.
@@ -137,9 +134,9 @@ tab, so you can hide a section without deleting its content.
 
 - **Site shows sample content:** Pages may still be building, or
   `content.json` in the repo root is missing - check the repo contents.
-- **Admin "Publish" fails with 404:** check username/repository
-  spelling and that the token is scoped to this repo.
-- **401/403 on publish:** the token expired or lacks Contents
-  read/write - create a new fine-grained token.
-- **Changes not visible after publishing:** wait 2 minutes and hard-refresh
-  (Ctrl+F5); CDN caching can lag briefly.
+- **Changes not visible after uploading:** confirm you committed
+  `content.json` to `main` in `clothcalc/clothcalc.github.io` while logged
+  in, wait 2 minutes, then hard-refresh (Ctrl+F5); CDN and browser caching
+  can lag briefly.
+- **Admin edits seem to vanish:** drafts live only in that browser. Export
+  and upload the file to make changes permanent and visible to everyone.

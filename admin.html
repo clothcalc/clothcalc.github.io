@@ -27,8 +27,8 @@
     <button class="tab" data-tab="experience">Experience</button>
     <button class="tab" data-tab="blocks">Custom blocks</button>
     <button class="tab" data-tab="contact">Contact &amp; socials</button>
-    <button class="tab" data-tab="publish">Publish to GitHub</button>
-    <div class="side-note">Every section is editable here. “Save draft” keeps changes in this browser only - use <b>Publish</b> to put them live on GitHub Pages.</div>
+    <button class="tab" data-tab="publish">Export &amp; upload</button>
+    <div class="side-note">Every section is editable here. “Save draft” keeps changes in this browser only - export and upload the file yourself on GitHub to put them live.</div>
   </aside>
 
   <main>
@@ -37,8 +37,8 @@
     <!-- OVERVIEW -->
     <section class="panel active" id="panel-overview">
       <h2>Overview</h2>
-      <p class="lede">This panel edits the whole site. Changes are saved to <code>content.json</code> in your GitHub repository, and GitHub Pages re-publishes automatically after each publish.</p>
-      <div class="status show info">Anyone can open this panel, but edits made here stay in that person's own browser as a local draft. Only someone with your GitHub token can publish to your repository or change the live site. Your token is kept for this browser session only and is never saved permanently on this device.</div>
+      <p class="lede">This panel edits the whole site locally in your browser. To put changes live, export <code>content.json</code> and upload it to your GitHub repository yourself while logged in - GitHub Pages re-publishes automatically after each commit.</p>
+      <div class="status show info">Anyone can open this panel and edit fields, but their changes stay in their own browser as a local draft only. This panel never connects to GitHub and holds no credentials, so no visitor can change your live site or your repository through it. Only you, logged in on github.com, can upload the exported file.</div>
       <div class="card">
         <h3>Site information</h3>
         <div class="field"><label>Browser title / site title</label><input type="text" data-bind="site.title"></div>
@@ -50,23 +50,24 @@
         <h3>Current state</h3>
         <dl class="kv">
           <dt>Editing from</dt><dd id="kvSource">-</dd>
-          <dt>Published URL</dt><dd id="kvUrl">Set this up in the Publish tab</dd>
+          <dt>Published URL</dt><dd id="kvUrl">https://clothcalc.github.io/</dd>
           <dt>Sections visible</dt><dd id="kvSections">-</dd>
         </dl>
         <div class="btn-row">
           <button class="btn primary" id="btnSaveDraftTop" type="button">Save draft</button>
           <button class="btn" id="btnPreviewTop" type="button">Preview draft</button>
-          <button class="btn dark" id="btnPublishTop" type="button">Publish to GitHub</button>
+          <button class="btn dark" id="btnExportTop" type="button">Export content.json</button>
         </div>
       </div>
       <div class="card">
-        <h3>How publishing works</h3>
+        <h3>How updating the live site works</h3>
         <ol class="steps">
-          <li><b>Edit</b> anything in this panel - text, photos, projects, colours, section order visibility.</li>
-          <li><b>Save draft</b> to preview safely in this browser (nothing goes public).</li>
-          <li><b>Publish to GitHub</b> commits the updated <code>content.json</code> to your repository using your personal token (Publish tab).</li>
+          <li><b>Edit</b> anything in this panel - text, projects, colours, section visibility.</li>
+          <li><b>Save draft</b> and use <b>Preview draft</b> to check it safely in this browser (nothing goes public).</li>
+          <li><b>Export content.json</b> from here.</li>
+          <li>On github.com, logged in as you: open your <code>clothcalc.github.io</code> repo, open <code>content.json</code>, click the pencil, replace the whole file with the exported one, and commit.</li>
+          <li>Photos: upload image files to the repo’s <code>assets/</code> folder on github.com first, then paste their path (for example <code>assets/my-photo.jpg</code>) into the image fields here before exporting.</li>
           <li>GitHub Pages rebuilds in about 1-2 minutes. Refresh your site to see the change.</li>
-          <li>No token handy? Use <b>Export content.json</b>, then upload that one file to your repo on github.com (replacing the old one).</li>
         </ol>
       </div>
     </section>
@@ -129,8 +130,7 @@
           <div class="field"><label>Second button text</label><input type="text" data-bind="hero.secondaryCtaText"></div>
           <div class="field"><label>Second button link</label><input type="text" data-bind="hero.secondaryCtaLink"></div>
         </div>
-        <div class="field"><label>Hero image URL <span class="hint">(leave empty to show your initials)</span></label><input type="url" data-bind="hero.avatarUrl" placeholder="https://…"></div>
-        <div class="field"><label>…or upload an image to GitHub</label><input type="file" accept="image/*" data-upload="hero.avatarUrl"></div>
+        <div class="field"><label>Hero image URL <span class="hint">(leave empty to show your initials; upload the photo to the assets/ folder on GitHub first, then paste its path)</span></label><input type="url" data-bind="hero.avatarUrl" placeholder="assets/my-photo.jpg or https://…"></div>
       </div>
     </section>
 
@@ -142,8 +142,7 @@
         <label class="check"><input type="checkbox" data-bind="about.visible"> Show this section</label>
         <div class="field"><label>Heading</label><input type="text" data-bind="about.heading"></div>
         <div class="field"><label>Paragraphs <span class="hint">(leave a blank line between paragraphs)</span></label><textarea id="aboutParagraphs" rows="9"></textarea></div>
-        <div class="field"><label>Side photo URL <span class="hint">(optional)</span></label><input type="url" data-bind="about.imageUrl" placeholder="https://…"></div>
-        <div class="field"><label>…or upload a photo to GitHub</label><input type="file" accept="image/*" data-upload="about.imageUrl"></div>
+        <div class="field"><label>Side photo URL <span class="hint">(optional; upload the photo to the assets/ folder on GitHub first, then paste its path)</span></label><input type="url" data-bind="about.imageUrl" placeholder="assets/my-photo.jpg or https://…"></div>
       </div>
       <div class="card">
         <h3>Numbers</h3>
@@ -218,7 +217,7 @@
     <!-- CONTACT -->
     <section class="panel" id="panel-contact">
       <h2>Contact &amp; socials</h2>
-      <p class="lede">How people reach you. The on-page form opens the visitor’s email app addressed to you (static sites have no mail server) - see the Publish tab notes for a hosted form option.</p>
+      <p class="lede">How people reach you. The on-page form opens the visitor’s email app addressed to you (static sites have no mail server).</p>
       <div class="card">
         <label class="check"><input type="checkbox" data-bind="contact.visible"> Show this section</label>
         <div class="field"><label>Heading</label><input type="text" data-bind="contact.heading"></div>
@@ -238,65 +237,40 @@
 
     <!-- PUBLISH -->
     <section class="panel" id="panel-publish">
-      <h2>Publish to GitHub</h2>
-      <p class="lede">One-time setup: paste your repository details and a fine-grained token. Publishing then commits <code>content.json</code> (and any uploaded photos) straight to your repo - GitHub Pages does the rest.</p>
+      <h2>Export and upload manually</h2>
+      <p class="lede">This panel stores no GitHub credentials and never connects to GitHub. Export the file here, then upload it yourself while logged in on github.com. That login is the only way changes can reach your repository, so visitors can only ever preview their own local drafts.</p>
       <div class="status" id="publishStatus" role="status"></div>
       <div class="card">
-        <h3>Your GitHub repository</h3>
-        <div class="grid2">
-          <div class="field"><label>GitHub username</label><input type="text" id="ghOwner" placeholder="your-username"></div>
-          <div class="field"><label>Repository name</label><input type="text" id="ghRepo" placeholder="your-username.github.io"></div>
-        </div>
-        <div class="grid2">
-          <div class="field"><label>Branch</label><input type="text" id="ghBranch" value="main"></div>
-          <div class="field"><label>Personal access token</label><input type="password" id="ghToken" placeholder="github_pat_…" autocomplete="off"></div>
-        </div>
-        <p style="color:var(--muted);font-size:14px;margin:4px 0 8px">Kept only in this browser session (sessionStorage, cleared when the browser session ends), sent only to api.github.com. Anyone opening this panel without your token can only preview edits in their own browser; they cannot publish to your repo or change the live site. Use a <b>fine-grained</b> token limited to this one repository with <b>Contents: Read and write</b> permission only. Revoke it any time on GitHub; never share it or commit it.</p>
-        <div class="btn-row">
-          <button class="btn" id="btnTestGh" type="button">Test connection</button>
-          <button class="btn danger" id="btnForgetGh" type="button">Remove token from this session</button>
-        </div>
-      </div>
-      <div class="card">
-        <h3>Publish / backup</h3>
+        <h3>Save, preview, export</h3>
         <div class="btn-row" style="margin-bottom:14px">
-          <button class="btn primary" id="btnPublish" type="button">Publish to GitHub now</button>
+          <button class="btn primary" id="btnExport" type="button">Export content.json</button>
           <button class="btn dark" id="btnSaveDraft2" type="button">Save draft (browser only)</button>
           <button class="btn" id="btnPreview2" type="button">Preview draft</button>
         </div>
         <div class="btn-row">
-          <button class="btn small" id="btnExport" type="button">Export content.json</button>
           <button class="btn small" id="btnImport" type="button">Import content.json</button>
           <input type="file" id="importFile" accept=".json,application/json" hidden>
           <button class="btn small danger" id="btnReset" type="button">Reset to sample content</button>
         </div>
-        <p style="color:var(--muted);font-size:14px;margin:14px 0 0">No token yet? <b>Export</b>, then on github.com open your repo → <code>content.json</code> → pencil icon → paste → Commit. Same result, by hand.</p>
       </div>
       <div class="card">
-        <h3>Create the token (2 minutes, once)</h3>
+        <h3>Upload to GitHub (your account only)</h3>
         <ol class="steps">
-          <li>On GitHub: <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
-          <li><b>Repository access:</b> “Only select repositories” → pick your portfolio repo.</li>
-          <li><b>Permissions → Repository permissions → Contents: Read and write.</b> Nothing else.</li>
-          <li>Generate, copy once, paste above. Set an expiry (e.g. 90 days) and make a new one when it expires.</li>
+          <li><b>Export</b> <code>content.json</code> above.</li>
+          <li>On github.com, logged in as you: open the <code>clothcalc/clothcalc.github.io</code> repository and open <code>content.json</code>.</li>
+          <li>Click the pencil icon, select all, replace the file contents with the exported file, then <b>Commit changes</b>.</li>
+          <li>Photos: in the repo, open the <code>assets/</code> folder, choose <b>Add file → Upload files</b>, upload your photos, commit, then refer to them here as <code>assets/your-photo.jpg</code> and re-export.</li>
+          <li>Wait 1-2 minutes, then refresh <code>https://clothcalc.github.io/</code>.</li>
         </ol>
-      </div>
-      <div class="card">
-        <h3>Turning on your free site (once)</h3>
-        <ol class="steps">
-          <li>Push these files to your repo (see README.md in the repo).</li>
-          <li>Repo <b>Settings → Pages → Build and deployment → Deploy from a branch → main / (root) → Save</b>.</li>
-          <li>Wait 1-2 minutes. Your site is live at <code>https://your-username.github.io/</code> (if the repo is named <code>your-username.github.io</code>) or <code>https://your-username.github.io/repository-name/</code>.</li>
-          <li>Cloudflare is optional: only add it later for a custom domain’s DNS, or a hosted contact form (e.g. Formspree free tier). GitHub Pages alone is enough to launch free.</li>
-        </ol>
+        <p style="color:var(--muted);font-size:14px;margin:14px 0 0">GitHub Pages is already enabled for this repo (Settings → Pages → Deploy from a branch → main / root). Import is the reverse: download <code>content.json</code> from the repo and load it here with Import.</p>
       </div>
     </section>
 
     <div class="toolbar">
-      <span class="save-state" id="saveState">Not saved yet this session - drafts live in this browser until you Publish.</span>
+      <span class="save-state" id="saveState">Not saved yet this session - drafts live in this browser. Export and upload content.json on GitHub to go live.</span>
       <button class="btn" id="btnPreview3" type="button">Preview draft</button>
       <button class="btn dark" id="btnSaveDraft3" type="button">Save draft</button>
-      <button class="btn primary" id="btnPublish2" type="button">Publish to GitHub</button>
+      <button class="btn primary" id="btnExportToolbar" type="button">Export content.json</button>
     </div>
   </main>
 </div>

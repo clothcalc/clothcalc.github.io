@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Admin</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="topbar">
+  <h1>Portfolio Admin</h1>
+  <span id="sourceBadge" style="font-size:14px;opacity:.85">Loading content…</span>
+  <div class="spacer"></div>
+  <a class="btn-light" href="index.html" target="_blank" rel="noopener">View site ↗</a>
+  <a class="btn-light" href="https://github.com" target="_blank" rel="noopener">GitHub ↗</a>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="tabs">
+    <button class="tab active" data-tab="overview">Overview</button>
+    <button class="tab" data-tab="theme">Theme &amp; design</button>
+    <button class="tab" data-tab="hero">Hero / Home</button>
+    <button class="tab" data-tab="about">About</button>
+    <button class="tab" data-tab="skills">Skills</button>
+    <button class="tab" data-tab="projects">Projects / My work</button>
+    <button class="tab" data-tab="services">Services</button>
+    <button class="tab" data-tab="experience">Experience</button>
+    <button class="tab" data-tab="blocks">Custom blocks</button>
+    <button class="tab" data-tab="contact">Contact &amp; socials</button>
+    <button class="tab" data-tab="publish">Publish to GitHub</button>
+    <div class="side-note">Every section is editable here. “Save draft” keeps changes in this browser only — use <b>Publish</b> to put them live on GitHub Pages.</div>
+  </aside>
+
+  <main>
+    <div class="status" id="statusBox" role="status"></div>
+
+    <!-- OVERVIEW -->
+    <section class="panel active" id="panel-overview">
+      <h2>Overview</h2>
+      <p class="lede">This panel edits the whole site. Changes are saved to <code>content.json</code> in your GitHub repository, and GitHub Pages re-publishes automatically after each publish.</p>
+      <div class="card">
+        <h3>Site information</h3>
+        <div class="field"><label>Browser title / site title</label><input type="text" data-bind="site.title"></div>
+        <div class="field"><label>Site description <span class="hint">(used by Google &amp; social sharing)</span></label><textarea data-bind="site.description"></textarea></div>
+        <div class="field"><label>Your name in the top menu &amp; footer</label><input type="text" data-bind="site.navName"></div>
+        <div class="field"><label>Footer line</label><input type="text" data-bind="footer.text"></div>
+      </div>
+      <div class="card">
+        <h3>Current state</h3>
+        <dl class="kv">
+          <dt>Editing from</dt><dd id="kvSource">—</dd>
+          <dt>Published URL</dt><dd id="kvUrl">Set this up in the Publish tab</dd>
+          <dt>Sections visible</dt><dd id="kvSections">—</dd>
+        </dl>
+        <div class="btn-row">
+          <button class="btn primary" id="btnSaveDraftTop" type="button">Save draft</button>
+          <button class="btn" id="btnPreviewTop" type="button">Preview draft</button>
+          <button class="btn dark" id="btnPublishTop" type="button">Publish to GitHub</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>How publishing works</h3>
+        <ol class="steps">
+          <li><b>Edit</b> anything in this panel — text, photos, projects, colours, section order visibility.</li>
+          <li><b>Save draft</b> to preview safely in this browser (nothing goes public).</li>
+          <li><b>Publish to GitHub</b> commits the updated <code>content.json</code> to your repository using your personal token (Publish tab).</li>
+          <li>GitHub Pages rebuilds in about 1–2 minutes. Refresh your site to see the change.</li>
+          <li>No token handy? Use <b>Export content.json</b>, then upload that one file to your repo on github.com (replacing the old one).</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- THEME -->
+    <section class="panel" id="panel-theme">
+      <h2>Theme &amp; design</h2>
+      <p class="lede">Pick a colour scheme, then fine-tune the accent colour, headings font and corner roundness. Applies to the whole site.</p>
+      <div class="card">
+        <h3>Colour scheme</h3>
+        <div class="swatch-grid" id="swatchGrid"></div>
+        <div class="field">
+          <label>Accent colour <span class="hint">(buttons, links, highlights)</span></label>
+          <div class="color-row">
+            <input type="color" id="accentPicker" value="#B5501E">
+            <input type="text" id="accentText" data-bind="theme.accent" style="max-width:170px" placeholder="#B5501E">
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label>Headings style</label>
+            <select data-bind="theme.font">
+              <option value="sans">Modern sans (Inter)</option>
+              <option value="serif">Elegant serif headings</option>
+              <option value="mono">Monospace headings</option>
+            </select>
+          </div>
+          <div class="field"><label>Corner roundness — <span id="radiusVal">14</span>px</label>
+            <input type="range" id="radiusRange" min="0" max="32" step="1" data-bind="theme.radius" style="width:100%">
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Section visibility</h3>
+        <p style="color:var(--muted);margin:0 0 16px">Turn a whole section on or off here, or use the switch at the top of that section’s tab.</p>
+        <label class="check"><input type="checkbox" data-bind="hero.visible"> Hero / Home</label>
+        <label class="check"><input type="checkbox" data-bind="about.visible"> About</label>
+        <label class="check"><input type="checkbox" data-bind="skills.visible"> Skills</label>
+        <label class="check"><input type="checkbox" data-bind="projects.visible"> Projects / My work</label>
+        <label class="check"><input type="checkbox" data-bind="services.visible"> Services</label>
+        <label class="check"><input type="checkbox" data-bind="experience.visible"> Experience</label>
+        <label class="check"><input type="checkbox" data-bind="contact.visible"> Contact</label>
+      </div>
+    </section>
+
+    <!-- HERO -->
+    <section class="panel" id="panel-hero">
+      <h2>Hero / Home</h2>
+      <p class="lede">The first thing visitors see: your name, what you do, and your main buttons.</p>
+      <div class="card">
+        <label class="check"><input type="checkbox" data-bind="hero.visible"> Show this section</label>
+        <div class="field"><label>Small line above your name</label><input type="text" data-bind="hero.eyebrow" placeholder="e.g. Available for new projects"></div>
+        <div class="grid2">
+          <div class="field"><label>Your name</label><input type="text" data-bind="hero.name"></div>
+          <div class="field"><label>Your role / job title</label><input type="text" data-bind="hero.role"></div>
+        </div>
+        <div class="field"><label>Short introduction</label><textarea data-bind="hero.tagline"></textarea></div>
+        <div class="grid2">
+          <div class="field"><label>Main button text</label><input type="text" data-bind="hero.primaryCtaText"></div>
+          <div class="field"><label>Main button link <span class="hint">(e.g. #work or a URL)</span></label><input type="text" data-bind="hero.primaryCtaLink"></div>
+          <div class="field"><label>Second button text</label><input type="text" data-bind="hero.secondaryCtaText"></div>
+          <div class="field"><label>Second button link</label><input type="text" data-bind="hero.secondaryCtaLink"></div>
+        </div>
+        <div class="field"><label>Your photo URL <span class="hint">(leave empty to show your initials)</span></label><input type="url" data-bind="hero.avatarUrl" placeholder="https://…"></div>
+        <div class="field"><label>…or upload a photo to GitHub</label><input type="file" accept="image/*" data-upload="hero.avatarUrl"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="panel" id="panel-about">
+      <h2>About</h2>
+      <p class="lede">Your story in your own words, plus the numbers under it.</p>
+      <div class="card">
+        <label class="check"><input type="checkbox" data-bind="about.visible"> Show this section</label>
+        <div class="field"><label>Heading</label><input type="text" data-bind="about.heading"></div>
+        <div class="field"><label>Paragraphs <span class="hint">(leave a blank line between paragraphs)</span></label><textarea id="aboutParagraphs" rows="9"></textarea></div>
+        <div class="field"><label>Side photo URL <span class="hint">(optional)</span></label><input type="url" data-bind="about.imageUrl" placeholder="https://…"></div>
+        <div class="field"><label>…or upload a photo to GitHub</label><input type="file" accept="image/*" data-upload="about.imageUrl"></div>
+      </div>
+      <div class="card">
+        <h3>Numbers</h3>
+        <div id="statsList"></div>
+        <button class="btn small" id="btnAddStat" type="button">+ Add number</button>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="panel" id="panel-skills">
+      <h2>Skills</h2>
+      <p class="lede">One skill per line.</p>
+      <div class="card">
+        <label class="check"><input type="checkbox" data-bind="skills.visible"> Show this section</label>
+        <div class="field"><label>Heading</label><input type="text" data-bind="skills.heading"></div>
+        <div class="field"><label>Intro line</label><input type="text" data-bind="skills.intro"></div>
+        <div class="field"><label>Skills — one per line</label><textarea id="skillsArea" rows="10"></textarea></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="panel" id="panel-projects">
+      <h2>Projects / My work</h2>
+      <p class="lede">Add your work one by one. “Featured” projects are shown larger. Leave the image empty to show a neat cover with your project’s initials.</p>
+      <div class="card">
+        <label class="check"><input type="checkbox" data-bind="projects.visible"> Show this section</label>
+        <div class="field"><label>Heading</label><input type="text" data-bind="projects.heading"></div>
+        <div class="field"><label>Intro line</label><input type="text" data-bind="projects.intro"></div>
+      </div>
+      <div id="projectsList"></div>
+      <button class="btn primary" id="btnAddProject" type="button">+ Add a project</button>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="panel" id="panel-services">
+      <h2>Services</h2>
+      <p class="lede">What you offer, in your own words.</p>
+      <div class="card">
+        <label class="check"><input type="checkbox" data-bind="services.visible"> Show this section</label>
+        <div class="field"><label>Heading</label><input type="text" data-bind="services.heading"></div>
+        <div class="field"><label>Intro line</label><input type="text" data-bind="services.intro"></div>
+      </div>
+      <div id="servicesList"></div>
+      <button class="btn primary" id="btnAddService" type="button">+ Add a service</button>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="panel" id="panel-experience">
+      <h2>Experience</h2>
+      <p class="lede">Jobs, freelance work, education — whatever tells your story best.</p>
+      <div class="card">
+        <label class="check"><input type="checkbox" data-bind="experience.visible"> Show this section</label>
+        <div class="field"><label>Heading</label><input type="text" data-bind="experience.heading"></div>
+      </div>
+      <div id="experienceList"></div>
+      <button class="btn primary" id="btnAddExperience" type="button">+ Add experience</button>
+    </section>
+
+    <!-- BLOCKS -->
+    <section class="panel" id="panel-blocks">
+      <h2>Custom blocks</h2>
+      <p class="lede">Free-form building blocks below Experience and above Contact: a text block, a photo block, or a call-to-action button block. Add as many as you like, reorder or hide them.</p>
+      <div id="blocksList"></div>
+      <div class="btn-row">
+        <button class="btn primary" id="btnAddTextBlock" type="button">+ Text block</button>
+        <button class="btn" id="btnAddImageBlock" type="button">+ Photo block</button>
+        <button class="btn" id="btnAddButtonBlock" type="button">+ Button block</button>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="panel" id="panel-contact">
+      <h2>Contact &amp; socials</h2>
+      <p class="lede">How people reach you. The on-page form opens the visitor’s email app addressed to you (static sites have no mail server) — see the Publish tab notes for a hosted form option.</p>
+      <div class="card">
+        <label class="check"><input type="checkbox" data-bind="contact.visible"> Show this section</label>
+        <div class="field"><label>Heading</label><input type="text" data-bind="contact.heading"></div>
+        <div class="field"><label>Intro text</label><textarea data-bind="contact.text"></textarea></div>
+        <div class="grid2">
+          <div class="field"><label>Email</label><input type="email" data-bind="contact.email"></div>
+          <div class="field"><label>Phone <span class="hint">(optional)</span></label><input type="text" data-bind="contact.phone"></div>
+        </div>
+        <div class="field"><label>Location</label><input type="text" data-bind="contact.location"></div>
+      </div>
+      <div class="card">
+        <h3>Social links</h3>
+        <div id="socialsList"></div>
+        <button class="btn small" id="btnAddSocial" type="button">+ Add social link</button>
+      </div>
+    </section>
+
+    <!-- PUBLISH -->
+    <section class="panel" id="panel-publish">
+      <h2>Publish to GitHub</h2>
+      <p class="lede">One-time setup: paste your repository details and a fine-grained token. Publishing then commits <code>content.json</code> (and any uploaded photos) straight to your repo — GitHub Pages does the rest.</p>
+      <div class="status" id="publishStatus" role="status"></div>
+      <div class="card">
+        <h3>Your GitHub repository</h3>
+        <div class="grid2">
+          <div class="field"><label>GitHub username</label><input type="text" id="ghOwner" placeholder="your-username"></div>
+          <div class="field"><label>Repository name</label><input type="text" id="ghRepo" placeholder="your-username.github.io"></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label>Branch</label><input type="text" id="ghBranch" value="main"></div>
+          <div class="field"><label>Personal access token</label><input type="password" id="ghToken" placeholder="github_pat_…" autocomplete="off"></div>
+        </div>
+        <p style="color:var(--muted);font-size:14px;margin:4px 0 8px">Stored only in this browser (localStorage), sent only to api.github.com. Use a <b>fine-grained</b> token limited to this one repository with <b>Contents: Read and write</b> permission only. Revoke it any time on GitHub; never share it or commit it.</p>
+        <div class="btn-row">
+          <button class="btn" id="btnTestGh" type="button">Test connection</button>
+          <button class="btn danger" id="btnForgetGh" type="button">Remove token from this browser</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Publish / backup</h3>
+        <div class="btn-row" style="margin-bottom:14px">
+          <button class="btn primary" id="btnPublish" type="button">Publish to GitHub now</button>
+          <button class="btn dark" id="btnSaveDraft2" type="button">Save draft (browser only)</button>
+          <button class="btn" id="btnPreview2" type="button">Preview draft</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn small" id="btnExport" type="button">Export content.json</button>
+          <button class="btn small" id="btnImport" type="button">Import content.json</button>
+          <input type="file" id="importFile" accept=".json,application/json" hidden>
+          <button class="btn small danger" id="btnReset" type="button">Reset to sample content</button>
+        </div>
+        <p style="color:var(--muted);font-size:14px;margin:14px 0 0">No token yet? <b>Export</b>, then on github.com open your repo → <code>content.json</code> → pencil icon → paste → Commit. Same result, by hand.</p>
+      </div>
+      <div class="card">
+        <h3>Create the token (2 minutes, once)</h3>
+        <ol class="steps">
+          <li>On GitHub: <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
+          <li><b>Repository access:</b> “Only select repositories” → pick your portfolio repo.</li>
+          <li><b>Permissions → Repository permissions → Contents: Read and write.</b> Nothing else.</li>
+          <li>Generate, copy once, paste above. Set an expiry (e.g. 90 days) and make a new one when it expires.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Turning on your free site (once)</h3>
+        <ol class="steps">
+          <li>Push these files to your repo (see README.md in the repo).</li>
+          <li>Repo <b>Settings → Pages → Build and deployment → Deploy from a branch → main / (root) → Save</b>.</li>
+          <li>Wait 1–2 minutes. Your site is live at <code>https://your-username.github.io/</code> (if the repo is named <code>your-username.github.io</code>) or <code>https://your-username.github.io/repository-name/</code>.</li>
+          <li>Cloudflare is optional: only add it later for a custom domain’s DNS, or a hosted contact form (e.g. Formspree free tier). GitHub Pages alone is enough to launch free.</li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <span class="save-state" id="saveState">Not saved yet this session — drafts live in this browser until you Publish.</span>
+      <button class="btn" id="btnPreview3" type="button">Preview draft</button>
+      <button class="btn dark" id="btnSaveDraft3" type="button">Save draft</button>
+      <button class="btn primary" id="btnPublish2" type="button">Publish to GitHub</button>
+    </div>
+  </main>
+</div>
+
+<script src="js/default-content.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

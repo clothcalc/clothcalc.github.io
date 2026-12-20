@@ -81,9 +81,12 @@ Wait 1-2 minutes, then open `https://clothcalc.github.io/`.
 4. Paste username, repository name and the token, click **Test connection**,
    then **Publish to GitHub now**.
 
-The token is stored only in your browser's localStorage and is sent only
-to `api.github.com`. Never share it, never commit it to the repo.
-Revoke/replace it on GitHub any time.
+The token is kept only in your browser session (`sessionStorage`, cleared
+when the session ends) and is sent only to `api.github.com`. Visitors who
+open the admin panel without the token can only preview edits in their own
+browser; they cannot publish to this repo or change the live site. Never
+share the token or commit it to the repo. Revoke/replace it on GitHub any
+time.
 
 > No token handy? In the admin panel click **Export content.json**, then
 > on github.com open `content.json` → pencil (edit) → replace all → Commit.

@@ -1,8 +1,9 @@
 /* Portfolio admin panel.
    Edits the in-memory content object, saves a browser draft to
    localStorage, and publishes by committing content.json (and uploaded
-   images) to GitHub via the Contents API. The token is stored only in
-   this browser's localStorage and sent only to api.github.com. */
+   images) to GitHub via the Contents API. The token is session-only
+   (sessionStorage) and sent only to api.github.com, so visitors without
+   it can only ever preview drafts in their own browser. */
 (function () {
   "use strict";
 
@@ -365,22 +366,37 @@
     localStorage.setItem(GH_KEYS.owner, $("ghOwner").value.trim());
     localStorage.setItem(GH_KEYS.repo, $("ghRepo").value.trim());
     localStorage.setItem(GH_KEYS.branch, $("ghBranch").value.trim() || "main");
-    localStorage.setItem(GH_KEYS.token, $("ghToken").value.trim());
+    /* Token is session-only: kept in sessionStorage so it is never
+       persisted on this device beyond the current browser session.
+       Settings above are harmless public values and may persist. */
+    var tok = $("ghToken").value.trim();
+    if (tok) sessionStorage.setItem(GH_KEYS.token, tok);
+    else sessionStorage.removeItem(GH_KEYS.token);
   }
   function restoreGh() {
     $("ghOwner").value = localStorage.getItem(GH_KEYS.owner) || "";
     $("ghRepo").value = localStorage.getItem(GH_KEYS.repo) || "";
     $("ghBranch").value = localStorage.getItem(GH_KEYS.branch) || "main";
-    $("ghToken").value = localStorage.getItem(GH_KEYS.token) || "";
+    /* Migrate any legacy permanently-stored token into the session,
+       then delete the permanent copy. */
+    var legacy = localStorage.getItem(GH_KEYS.token);
+    if (legacy) {
+      sessionStorage.setItem(GH_KEYS.token, legacy);
+      localStorage.removeItem(GH_KEYS.token);
+    }
+    $("ghToken").value = sessionStorage.getItem(GH_KEYS.token) || "";
     updateOverviewSideInfo();
   }
   ["ghOwner", "ghRepo", "ghBranch", "ghToken"].forEach(function (id) {
     $(id).addEventListener("input", function () { persistGh(); updateOverviewSideInfo(); });
   });
   $("btnForgetGh").addEventListener("click", function () {
-    Object.keys(GH_KEYS).forEach(function (k) { localStorage.removeItem(GH_KEYS[k]); });
+    Object.keys(GH_KEYS).forEach(function (k) {
+      localStorage.removeItem(GH_KEYS[k]);
+      sessionStorage.removeItem(GH_KEYS[k]);
+    });
     restoreGh();
-    setPublishStatus("Token and repository settings removed from this browser.", "info");
+    setPublishStatus("Token and repository settings removed from this browser session.", "info");
   });
 
   function ghFetch(cfg, path, opts) {

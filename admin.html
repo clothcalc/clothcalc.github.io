@@ -38,6 +38,7 @@
     <section class="panel active" id="panel-overview">
       <h2>Overview</h2>
       <p class="lede">This panel edits the whole site. Changes are saved to <code>content.json</code> in your GitHub repository, and GitHub Pages re-publishes automatically after each publish.</p>
+      <div class="status show info">Anyone can open this panel, but edits made here stay in that person's own browser as a local draft. Only someone with your GitHub token can publish to your repository or change the live site. Your token is kept for this browser session only and is never saved permanently on this device.</div>
       <div class="card">
         <h3>Site information</h3>
         <div class="field"><label>Browser title / site title</label><input type="text" data-bind="site.title"></div>
@@ -250,10 +251,10 @@
           <div class="field"><label>Branch</label><input type="text" id="ghBranch" value="main"></div>
           <div class="field"><label>Personal access token</label><input type="password" id="ghToken" placeholder="github_pat_…" autocomplete="off"></div>
         </div>
-        <p style="color:var(--muted);font-size:14px;margin:4px 0 8px">Stored only in this browser (localStorage), sent only to api.github.com. Use a <b>fine-grained</b> token limited to this one repository with <b>Contents: Read and write</b> permission only. Revoke it any time on GitHub; never share it or commit it.</p>
+        <p style="color:var(--muted);font-size:14px;margin:4px 0 8px">Kept only in this browser session (sessionStorage, cleared when the browser session ends), sent only to api.github.com. Anyone opening this panel without your token can only preview edits in their own browser; they cannot publish to your repo or change the live site. Use a <b>fine-grained</b> token limited to this one repository with <b>Contents: Read and write</b> permission only. Revoke it any time on GitHub; never share it or commit it.</p>
         <div class="btn-row">
           <button class="btn" id="btnTestGh" type="button">Test connection</button>
-          <button class="btn danger" id="btnForgetGh" type="button">Remove token from this browser</button>
+          <button class="btn danger" id="btnForgetGh" type="button">Remove token from this session</button>
         </div>
       </div>
       <div class="card">

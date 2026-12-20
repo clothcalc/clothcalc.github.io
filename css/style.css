@@ -114,7 +114,7 @@ header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--
 
 /* Services: spec-plate panels */
 .service-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.service-tile{background-color:var(--surface);background-image:var(--screws);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;padding:30px;transition:transform .3s cubic-bezier(.16,1,.3,1),background-color .25s ease}
+.service-tile{background-color:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;padding:30px;transition:transform .3s cubic-bezier(.16,1,.3,1),background-color .25s ease}
 .service-tile:nth-child(even){transform:translateY(20px)}
 .service-tile:hover{transform:translateY(-3px);background-color:var(--surface2)}
 .service-tile:nth-child(even):hover{transform:translateY(17px)}
@@ -145,12 +145,12 @@ header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--
 /* Contact */
 .contact-grid{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:start}
 .contact-details{display:grid;gap:14px;margin-top:4px}
-.contact-details div{background-color:var(--surface);background-image:var(--screws);border:1px solid var(--line);border-radius:10px;padding:18px 22px}
+.contact-details div{background-color:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 22px}
 .contact-details small{display:block;color:var(--muted);font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:12.5px;font-weight:700}
 .contact-details a,.contact-details span{color:var(--text);font-weight:700;font-size:18px;text-decoration:none;word-break:break-word}
 .contact-details a:hover{color:var(--accent)}
 .social-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-form.contact-form{background-color:var(--surface);background-image:var(--screws);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:30px;display:grid;gap:17px}
+form.contact-form{background-color:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:30px;display:grid;gap:17px}
 form.contact-form label{font-weight:700;font-size:15px;display:grid;gap:7px;color:var(--text)}
 form.contact-form input,form.contact-form textarea{font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:#141519;color:var(--text);width:100%;box-shadow:inset 0 2px 6px rgb(0 0 0/.5);transition:border-color .2s ease}
 form.contact-form input::placeholder,form.contact-form textarea::placeholder{color:var(--muted);opacity:1}

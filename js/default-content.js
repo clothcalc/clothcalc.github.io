@@ -27,8 +27,8 @@ window.DEFAULT_CONTENT = {
     "visible": true,
     "heading": "About me",
     "paragraphs": [
-      "Hello, I am Shaharia. Replace this text in the admin panel with a few sentences about who you are, what you do, and who you do it for.",
-      "Add a second paragraph about how you work, what tools you use, and what a client or employer can expect when working with you."
+      "Hello, I am Shaharia, a web developer and designer. I build fast, clear websites that help people find what they need and take action.",
+      "I work with HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS and WordPress. Whether it is a new site, a redesign, or keeping an existing one current, I focus on clean code and the details that make a site work well."
     ],
     "imageUrl": "https://picsum.photos/id/60/1000/820",
     "stats": []

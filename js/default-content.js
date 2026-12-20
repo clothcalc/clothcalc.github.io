@@ -40,9 +40,11 @@ window.DEFAULT_CONTENT = {
     "items": [
       "HTML and CSS",
       "JavaScript",
+      "TypeScript",
       "React",
+      "Next.js",
+      "Tailwind CSS",
       "WordPress",
-      "Figma",
       "Git and GitHub"
     ]
   },
